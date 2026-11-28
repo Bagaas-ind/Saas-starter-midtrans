@@ -64,6 +64,21 @@ main section[id] {
   scroll-margin-top: 5rem;
 }
 
+main > section:first-child {
+  background-image: radial-gradient(ellipse at 50% 0%, rgb(99 88 230 / 9%), transparent 58%);
+}
+
+html.dark main > section:first-child {
+  background-image: radial-gradient(ellipse at 50% 0%, rgb(111 99 220 / 16%), transparent 58%);
+}
+
+code {
+  border-radius: 0.35rem;
+  background: rgb(120 120 140 / 9%);
+  padding: 0.12rem 0.35rem;
+  font-size: 0.9em;
+}
+
 .bg-white.rounded-2xl,
 article.rounded-2xl {
   box-shadow: 0 8px 30px rgb(20 24 40 / 4%);
@@ -194,4 +209,17 @@ html.dark .text-slate-300 {
 
 html.dark .text-indigo-400 {
   color: #b4adff !important;
+}
+
+html.dark .dark\\:bg-slate-800 {
+  background-color: #1c1c1c !important;
+}
+html.dark .bg-indigo-600 {
+  background-color: #5d55c8 !important;
+}
+html.dark .hover\\:bg-indigo-700:hover {
+  background-color: #6d64d8 !important;
+}
+html.dark .ring-indigo-600\\/10 {
+  --tw-ring-color: rgb(164 155 255 / 12%) !important;
 }
