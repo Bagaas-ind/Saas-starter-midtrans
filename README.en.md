@@ -1,104 +1,85 @@
-<!--
-  SaaS Starter — Midtrans
-  A clean, visual README for the project.
--->
-
+<!-- Project logo -->
 <div align="center">
+<img src="docs/assets/saas-starter-logo.svg" alt="SaaS Starter Midtrans logo" width="620">
 
-# ⚡ SaaS Starter — Midtrans
+### A SaaS starter built with Next.js, Supabase, PostgreSQL, and Midtrans Snap.
 
-### A modern SaaS starter built with Next.js, Supabase, PostgreSQL, and Midtrans.
-
+<p><a href="https://saas-starter-midtrans.vercel.app/"><strong>🌐 Live Demo</strong></a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/issues">🐛 Report a Bug</a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/pulls">🤝 Contribute</a></p>
 <p>
-  <a href="https://saas-starter-midtrans.vercel.app/"><strong>🌐 Live Demo</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/issues">🐛 Report a Bug</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/pulls">🤝 Contribute</a>
+<img src="https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs" alt="Next.js 15">
+<img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
+<img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
+<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
+<img src="https://img.shields.io/badge/Midtrans-Snap-00A5E5" alt="Midtrans Snap">
 </p>
+<p><img src="https://img.shields.io/badge/MVP-Sandbox_Verified-brightgreen" alt="Sandbox MVP verified"> <img src="https://img.shields.io/badge/Production-Not_Ready-red" alt="Not production ready"> <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></p>
 
-<p>
-  <img src="https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs" alt="Next.js 15">
-  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Midtrans-Snap-00A5E5" alt="Midtrans Snap">
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/Status-Early_Development-orange" alt="Early development">
-  <img src="https://img.shields.io/badge/Payments-Sandbox_Only-yellow" alt="Sandbox only">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-</p>
-
+[🇮🇩 Bahasa Indonesia](README.md) · **🇬🇧 English**
 </div>
 
 ---
 
-## ✨ Overview
+## 📌 Overview
 
-**SaaS Starter — Midtrans** is a starter project for developers who want to build a subscription-based web application. It brings together authentication, a protected dashboard, subscription plan examples, and a Midtrans Snap checkout flow.
+**SaaS Starter — Midtrans** is a foundation for subscription-based SaaS applications. It combines authentication, a protected dashboard, Free/Pro/Enterprise plan examples, Midtrans Snap checkout, payment webhooks, and subscription entitlements backed by Supabase PostgreSQL.
 
-Instead of starting from an empty folder, use this as a foundation and customize it for your own SaaS idea.
+This repository is a starter kit to fork and customize, not a hosted SaaS product ready to serve customers without further work.
 
-## 📍 Project Status
+## ✅ Project status and verification
 
-This open-source starter kit is actively being developed and refined. The payment integration currently uses the **Midtrans Sandbox** environment for development and testing. The public demo is available to explore the application's interface and user flow.
+**The demonstration/Sandbox MVP has passed an end-to-end test by the maintainer.** On November 28, 2026, a Pro Builder payment of IDR 149,000 reached Midtrans `settlement`, changed the account to Pro/Active, unlocked the sample Pro Analytics feature, and appeared as Paid in Transaction History.
+
+| Area | Status |
+| --- | --- |
+| Sign-up/sign-in and protected dashboard | ✅ Working on the demo |
+| Midtrans Snap checkout creation | ✅ Sandbox tested |
+| Webhook signature verification | ✅ Implemented |
+| IDR currency and exact amount validation | ✅ Implemented in database RPC |
+| Atomic fulfillment, row locking, and event deduplication | ✅ Implemented |
+| 30-day subscription after valid payment | ✅ Verified with Sandbox settlement |
+| Transaction history and sample gated feature | ✅ Verified in dashboard |
+| Live/Production payments | ⏳ Not tested |
+
+> **Important:** “Sandbox Verified” does not mean production-ready. The verified result covers one successful Sandbox payment. Complete a security review, integration/concurrency testing, and configuration checks in your own environment before accepting real payments.
+
+## ✨ Features
+
+- 🔐 **Authentication** — sign-up, sign-in, and sessions with Supabase Auth.
+- 📊 **Dashboard** — current plan and transaction history for signed-in users.
+- 💳 **Midtrans Snap** — creates paid-plan orders using database prices.
+- 🔔 **Verified webhook** — validates notification signatures; browser redirects are not proof of payment.
+- ⚛️ **Atomic fulfillment** — PostgreSQL RPC validates amount/currency, locks the order and profile, and records unique events to prevent duplicate entitlement grants.
+- 🗓️ **30-day access** — valid settlement/capture activates a plan for 30 days; same-plan renewals extend from the current active period end.
+- 🧾 **Transaction history** — order ID, plan, amount, payment method, status, and date.
+- 🔒 **Database access control** — RLS scopes profile/transaction data to each user; browser roles cannot read webhook events.
+- 🧪 **CI** — GitHub Actions runs unit tests, TypeScript checks, and production builds.
+
+### Current limitations
+
+- Payments currently use **one-time checkout with a 30-day access period**, not recurring/automatic billing.
+- Plans and dashboard features are examples; this starter does not automatically provide every service described in the sample plan copy.
+- Automated refunds, proration, tax invoices, usage metering, team management, and a complete billing portal are not included.
+- The public demo may use Sandbox configuration. Use your own accounts, credentials, and database for your deployment.
 
 ## 🧰 Built with
 
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,supabase,postgres&theme=dark" alt="Technology stack icons">
-  </a>
-</div>
-
-| Technology | Role |
+| Technology | Purpose |
 | --- | --- |
-| Next.js 15 | Full-stack React framework and App Router |
-| React 19 | User interface |
-| TypeScript | Type-safe application code |
-| Tailwind CSS | Styling |
-| Supabase Auth | User authentication |
-| Supabase PostgreSQL | Database and Row Level Security |
-| Midtrans Snap | Payment checkout |
-| Zod | Environment validation |
+| Next.js 15 + React 19 | Framework and UI |
+| TypeScript + Tailwind CSS | Type safety and styling |
+| Supabase Auth | Authentication |
+| Supabase PostgreSQL | Database, RLS, and RPC |
+| Midtrans Snap | Checkout and payment notifications |
+| Zod | Input/environment validation |
+| Vitest | Unit tests |
 
-## 🚀 Features
+## 🚀 Run locally
 
-- 🔐 **Authentication** — sign up and sign in with Supabase Auth.
-- 📊 **Protected dashboard** — dashboard pages for authenticated users.
-- 💳 **Payment checkout** — Midtrans Snap transaction creation.
-- 📦 **Plan examples** — Free, Pro, and Enterprise plan records.
-- 🧾 **Transaction history** — basic payment history in the dashboard.
-- 🛡️ **Database safeguards** — Row Level Security and a trigger preventing users from changing their own plan tier.
-- ⚙️ **Validated configuration** — environment variables validated with Zod.
-- 🔄 **Automated tests** — Vitest covers webhook signatures, successful processing, and idempotency.
-- 🧾 **Billing portal** — plan status, renewal CTA, period end, and transaction history.
-- 🔐 **Subscription entitlements** — server-side access checks downgrade expired paid plans to Free.
-- ⚛️ **Atomic fulfillment** — PostgreSQL RPC uses row locking and unique webhook events.
-- 🔄 **Continuous integration** — GitHub Actions runs Vitest, TypeScript checks, and production builds.
+**Requirements:** Node.js 22+, npm, Git, a Supabase project, and a Midtrans Sandbox account for payment testing.
 
-### Not included yet
-
-This starter supports one-time payments for 30-day access periods. Automatic recurring billing, tax invoices, proration, automated refunds, usage metering, and team management still require additional implementation. Test the changes against your own Supabase project and Midtrans account before production.
-
----
-
-## ⚡ Quick start
-
-### Requirements
-
-Make sure you have:
-
-- [Node.js 22 or newer](https://nodejs.org/)
-- npm
-- Git
-- A [Supabase](https://supabase.com/) project
-
-### 1. Clone the repository
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/Bagaas-ind/Saas-starter-midtrans.git
@@ -106,9 +87,7 @@ cd Saas-starter-midtrans
 npm install
 ```
 
-### 2. Configure environment variables
-
-Create your local environment file:
+### 2. Create your environment file
 
 **Windows PowerShell**
 ```powershell
@@ -125,187 +104,145 @@ copy .env.example .env.local
 cp .env.example .env.local
 ```
 
-Fill in `.env.local` with your own credentials:
+Set `.env.local` using your own project credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
-
 MIDTRANS_SERVER_KEY=SB-Mid-server-YOUR_SANDBOX_SERVER_KEY
 NEXT_PUBLIC_MIDTRANS_CLIENT_KEY=SB-Mid-client-YOUR_SANDBOX_CLIENT_KEY
 MIDTRANS_IS_PRODUCTION=false
-
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-> 🔒 Never commit `.env.local`. Keep `SUPABASE_SERVICE_ROLE_KEY` and `MIDTRANS_SERVER_KEY` private.
+Never commit `.env.local`. Never expose `SUPABASE_SERVICE_ROLE_KEY` or `MIDTRANS_SERVER_KEY` to the browser or GitHub.
 
-### 3. Prepare Supabase
+### 3. Set up Supabase
 
-1. Create a project in Supabase.
-2. Open **SQL Editor** in your Supabase dashboard.
-3. Open `supabase/schema.sql` in this repository.
-4. Copy the complete SQL file into the SQL Editor and run it.
-5. Confirm that `plans`, `profiles`, `transactions`, and `webhook_events` exist. The schema is re-runnable for existing installations; back up important data before applying schema changes.
+1. Create a Supabase project and open **SQL Editor**.
+2. Run the complete [`supabase/schema.sql`](supabase/schema.sql) file.
+3. Confirm that `plans`, `profiles`, `transactions`, and `webhook_events` exist.
+4. Ensure the SQL completes without errors.
 
-The schema also sets up the signup profile trigger, initial plans, and Row Level Security policies.
+The schema creates the tables, signup profile trigger, sample plans, RLS policies, application-role grants, and fulfillment RPC. If your database already contains tables/data, back it up and review changes before applying the schema.
 
-### 4. Configure authentication URLs
+### 4. Configure authentication
 
 In **Supabase → Authentication → URL Configuration**:
+- Site URL: `http://localhost:3000`
+- Add `http://localhost:3000/auth/callback` to Allowed Redirect URLs.
 
-- Set the Site URL to `http://localhost:3000`.
-- Add `http://localhost:3000/auth/callback` to the allowed redirect URLs.
+For deployment, add your production domain and matching callback URL.
 
-### 5. Run the development server
+### 5. Start the app
 
 ```bash
 npm run dev
 ```
 
-Open **http://localhost:3000**.
+Open http://localhost:3000.
 
----
+## 💸 Test with Midtrans Sandbox
 
-## 🧪 Try it locally
+**Do not use real payment details or real money for testing.**
 
-1. Open the application.
-2. Register with an email address you control.
-3. Confirm your email if confirmation is enabled in Supabase.
-4. Sign in and open the dashboard.
-5. Check that the account starts on the Free plan.
-6. Configure Midtrans Sandbox before testing a paid plan.
-
-If a profile is not created after signup, inspect the Supabase Auth user, database trigger, and Supabase logs.
-
-## 💸 Test payments with Midtrans Sandbox
-
-**Use Sandbox credentials only. Do not use real customer payment data.**
-
-1. Open your Midtrans dashboard and switch to **Sandbox**.
-2. Copy the Sandbox Server Key and Client Key into `.env.local`.
+1. Switch your Midtrans dashboard to **Sandbox**.
+2. Add the Sandbox Server Key and Client Key to `.env.local`.
 3. Keep `MIDTRANS_IS_PRODUCTION=false`.
-4. Set the notification URL to `https://YOUR_PUBLIC_HOST/api/payment/webhook`.
-5. For local testing, expose your app through an HTTPS tunnel. Midtrans cannot call `localhost`.
-6. Restart the development server and select a paid plan.
-7. Complete checkout with test details from the Midtrans Sandbox Simulator.
-8. Check the dashboard for the updated transaction status.
+4. Set the Payment Notification URL to `https://YOUR_PUBLIC_HOST/api/payment/webhook`.
+5. For localhost, use an HTTPS tunnel because Midtrans cannot send webhooks to `localhost`.
+6. Restart the app, sign up/sign in, and select Pro or Enterprise.
+7. Complete checkout using the test methods and data provided by Midtrans Sandbox.
+8. Wait for the server notification and verify the transaction and plan in the dashboard.
 
 ### Payment flow
 
 ```text
-┌────────────────────┐
-│ User selects a plan│
-└─────────┬──────────┘
-          ▼
-┌────────────────────────────┐
-│ POST /api/payment/create   │
-│ Validate user and plan     │
-│ Create Snap transaction   │
-│ Save pending transaction  │
-└─────────┬──────────────────┘
-          ▼
-┌────────────────────────────┐
-│    Midtrans Snap Checkout  │
-└─────────┬──────────────────┘
-          ▼
-┌────────────────────────────┐
-│ POST /api/payment/webhook  │
-│ Verify notification        │
-│ Update transaction status  │
-└─────────┬──────────────────┘
-          ▼
-┌────────────────────────────┐
-│ Supabase → User Dashboard  │
-└────────────────────────────┘
+Select a plan
+   |
+POST /api/payment/create
+   |  Verify user, read DB price, create Snap order
+   v
+Midtrans Snap Checkout
+   |
+POST /api/payment/webhook
+   |  Validate payload + signature, IDR, and amount
+   v
+fulfill_midtrans_transaction (PostgreSQL RPC)
+   |  Lock order/profile, deduplicate event,
+   |  update status, grant entitlement once
+   v
+Dashboard: subscription + transaction history
 ```
 
-The browser redirect is not proof of payment. The server-side notification is used to update the transaction. Before production, webhook handling still needs stronger amount reconciliation and atomic, concurrency-safe fulfillment.
+Payment state is determined by a valid server-side Midtrans notification, not the browser redirect. If webhook processing fails, the endpoint returns non-2xx so Midtrans can retry.
 
----
+## 🧪 Local checks
+
+```bash
+npm test
+npx tsc --noEmit
+npm run build
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm test` | Unit tests |
+| `npx tsc --noEmit` | TypeScript check |
+| `npm run build` | Production build |
+| `npm run start` | Run production build |
 
 ## 📁 Project structure
 
 ```text
 .
-├── .github/
-│   └── workflows/       # CI workflow
+├── .github/workflows/  # CI
+├── docs/assets/        # Logo
 ├── src/
-│   ├── app/
-│   │   ├── api/payment/ # Payment creation and webhook
-│   │   ├── auth/        # Authentication callback
-│   │   └── dashboard/   # Protected dashboard
-│   ├── components/      # Reusable UI components
-│   ├── lib/
-│   │   ├── supabase/    # Supabase clients
-│   │   ├── env.ts       # Environment validation
-│   │   └── midtrans.ts  # Midtrans integration
-│   ├── middleware.ts
+│   ├── app/api/payment/ # Checkout and webhook
+│   ├── app/auth/        # Auth callback
+│   ├── app/dashboard/   # Dashboard and billing
+│   ├── components/
+│   ├── lib/midtrans/    # Payment logic and signature
+│   ├── lib/supabase/    # Supabase clients
 │   └── types/
-├── supabase/
-│   └── schema.sql       # Database schema and policies
+├── supabase/schema.sql
 ├── .env.example
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 └── package.json
 ```
 
-## 🛠️ Available commands
+## 🔐 Before Production
 
-| Command | Description |
-| --- | --- |
-| `npm ci` | Install dependencies |
-| `npm run dev` | Start development server |
-| `npx tsc --noEmit` | Check TypeScript types |
-| `npm run lint` | Run lint command |
-| `npm run build` | Build for production |
-| `npm run start` | Run production build locally |
+This application **must not be considered ready for live payments** just because the Sandbox test passed. Before enabling Production keys, complete at least:
 
-Before opening a Pull Request, run:
+- [ ] Independent security review of auth, APIs, RLS, RPC, and secret handling.
+- [ ] Integration tests against a separate Supabase project, including roles/grants and a fresh database setup.
+- [ ] Tests for duplicate webhooks, out-of-order notifications, retries, and concurrency.
+- [ ] Verify all Midtrans states: capture/fraud, settlement, deny, cancel, and expire.
+- [ ] Add rate limiting, request-size limits, monitoring, and alerting.
+- [ ] Test refunds, disputes, transaction reconciliation, and customer-support procedures.
+- [ ] Prepare Production HTTPS/domain/callbacks, backups, secret rotation, and privacy policy.
+- [ ] Run a safe end-to-end test with a Midtrans Production account before accepting customers.
 
-```bash
-npx tsc --noEmit
-npm run build
-```
-
-## 🔐 Production checklist
-
-Do not deploy this starter to handle real payments until the relevant security and payment work is complete.
-
-- [x] Prevent users from changing their own `plan_tier` through client-side database access.
-- [ ] Reconcile webhook amount, currency, order ID, status, and expected plan price.
-- [ ] Make webhook fulfillment atomic and safe against duplicate notifications.
-- [ ] Review Midtrans payment and fraud-status transitions.
-- [ ] Add rate limiting, request-size limits, and robust error handling.
-- [ ] Review database permissions, RLS policies, and privileged server operations.
-- [ ] Add integration tests against a real Supabase PostgreSQL project and concurrency tests.
-- [ ] Add monitoring, alerting, backups, and credential rotation.
-- [ ] Verify HTTPS, callback URLs, privacy requirements, and applicable legal obligations.
-
-See [SECURITY.md](SECURITY.md) for the vulnerability-reporting process.
+See [SECURITY.md](SECURITY.md). Never share keys or customer payment data.
 
 ## 🤝 Contributing
 
-Contributions are welcome — bug fixes, tests, documentation, accessibility improvements, and useful features.
-
-1. Create a branch for your change.
-2. Make a focused improvement.
-3. Run the checks listed above.
-4. Open a Pull Request with a clear description and test results.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
+Bug fixes, tests, documentation, accessibility, and security improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**Built as a starting point. Make it yours.** ⚡
+**Start with this foundation, then build your own SaaS product.** ⚡
 
 <sub>Provided “as is”, without warranty. Review, secure, and test the application before using it with real customers.</sub>
-
 </div>
