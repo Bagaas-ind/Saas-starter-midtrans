@@ -15,4 +15,63 @@
   body {
     @apply bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white;
   }
+
+  html.dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+
+  html.dark [class~="bg-white"],
+  html.dark [class~="bg-white/80"] {
+    background-color: #111c2e !important;
+  }
+
+  html.dark [class~="bg-slate-50"],
+  html.dark [class~="bg-slate-100"] {
+    background-color: #0b1526 !important;
+  }
+
+  html.dark [class~="border-slate-200"],
+  html.dark [class~="border-slate-300"],
+  html.dark [class~="border-slate-100"] {
+    border-color: #263449 !important;
+  }
+
+  html.dark [class~="text-slate-900"],
+  html.dark [class~="text-slate-800"],
+  html.dark [class~="text-slate-700"] {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark [class~="text-slate-600"],
+  html.dark [class~="text-slate-500"] {
+    color: #9aaac0 !important;
+  }
+
+  html.dark [class~="hover:bg-slate-50"]:hover,
+  html.dark [class~="hover:bg-slate-100"]:hover {
+    background-color: #1c2a3e !important;
+  }
+
+  html.dark input,
+  html.dark textarea,
+  html.dark select {
+    color-scheme: dark;
+    background-color: #0b1526;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  html.dark input::placeholder,
+  html.dark textarea::placeholder {
+    color: #718096;
+  }
+
+  html.dark table thead {
+    background-color: #0b1526;
+  }
+
+  html.dark table tbody tr:hover {
+    background-color: #172338;
+  }
 }
