@@ -1,85 +1,114 @@
-<!-- Project logo -->
+<!-- SaaS Starter Midtrans -->
 <div align="center">
-<img src="docs/assets/saas-starter-logo.svg" alt="Logo SaaS Starter Midtrans" width="620">
-
-### Starter kit SaaS dengan Next.js, Supabase, PostgreSQL, dan Midtrans Snap.
-
-<p><a href="https://saas-starter-midtrans.vercel.app/"><strong>🌐 Live Demo</strong></a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/issues">🐛 Laporkan Bug</a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/pulls">🤝 Kontribusi</a></p>
-<p>
-<img src="https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs" alt="Next.js 15">
-<img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
-<img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
-<img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
-<img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
-<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
-<img src="https://img.shields.io/badge/Midtrans-Snap-00A5E5" alt="Midtrans Snap">
-</p>
-<p><img src="https://img.shields.io/badge/MVP-Sandbox_Verified-brightgreen" alt="Sandbox MVP verified"> <img src="https://img.shields.io/badge/Production-Not_Ready-red" alt="Not production ready"> <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></p>
-
-**Bahasa:** 🇮🇩 Indonesia · [🇬🇧 English](README.en.md)
+  <img src="docs/assets/saas-starter-logo.svg" alt="SaaS Starter Midtrans" width="620">
+  <h1>Build your SaaS. Skip the boring setup.</h1>
+  <p><strong>Fondasi SaaS modern dengan autentikasi, dashboard, dan pembayaran Midtrans — siap kamu pelajari, fork, dan kembangkan.</strong></p>
+  <p><a href="https://saas-starter-midtrans.vercel.app/"><strong>🚀 Coba Live Demo</strong></a> · <a href="#-mulai-membangun">⚡ Quick Start</a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/issues">💬 Diskusi & Bug</a> · <a href="https://github.com/Bagaas-ind/Saas-starter-midtrans/pulls">🤝 Kontribusi</a></p>
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs">
+    <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white">
+    <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-UI-06B6D4?logo=tailwindcss">
+    <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase">
+    <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql">
+    <img src="https://img.shields.io/badge/Midtrans-Snap-00A5E5">
+  </p>
+  <p><img src="https://img.shields.io/badge/Sandbox-MVP%20Verified-22C55E"> <img src="https://img.shields.io/badge/Production-Not%20Verified-EF4444"> <img src="https://img.shields.io/badge/License-MIT-8B5CF6"></p>
+  <p><strong>🇮🇩 Bahasa Indonesia</strong> · <a href="README.en.md">🇬🇧 English</a></p>
 </div>
 
 ---
 
-## 📌 Tentang Proyek
+> **Punya ide SaaS, tapi tidak mau menghabiskan waktu dari nol untuk auth, dashboard, database, dan pembayaran?** Mulai dari fondasi ini. Pelajari cara kerjanya, sesuaikan dengan produkmu, lalu bangun sesuatu yang benar-benar milikmu.
 
-**SaaS Starter — Midtrans** adalah fondasi aplikasi SaaS berbasis langganan yang menggabungkan autentikasi, dashboard pengguna, contoh paket Free/Pro/Enterprise, checkout Midtrans Snap, webhook pembayaran, dan pengelolaan entitlement melalui Supabase PostgreSQL.
+## ✨ Kenalan dengan SaaS Starter
 
-Repository ini adalah starter kit untuk di-fork dan dikembangkan, bukan layanan SaaS siap pakai untuk langsung melayani pelanggan.
+**SaaS Starter — Midtrans** adalah starter kit open-source untuk developer yang ingin membangun aplikasi SaaS menggunakan Next.js, Supabase, PostgreSQL, dan Midtrans Snap.
 
-## ✅ Status dan hasil pengujian
+Ini bukan platform SaaS hosted atau produk billing lengkap. Ini adalah **starting point yang bisa kamu fork**: autentikasi, dashboard, contoh paket, checkout, webhook, dan pemberian akses setelah pembayaran dirangkai dalam satu project.
 
-**MVP untuk demonstrasi dan Midtrans Sandbox telah melewati pengujian end-to-end oleh maintainer.** Pada 28 November 2026, satu pembayaran Pro Builder sebesar Rp149.000 mencapai status Midtrans `settlement`, memperbarui akun menjadi Pro/Active, membuka contoh fitur Pro Analytics, dan muncul sebagai Paid di Transaction History.
+### Kenapa mulai dari sini?
 
-| Area | Status |
+- 🧱 **Mulai dari fondasi, bukan halaman kosong.** Struktur aplikasi dan alur inti sudah tersedia.
+- 💳 **Pembayaran bukan sekadar tombol.** Status pembayaran diproses melalui notifikasi server Midtrans yang diverifikasi.
+- 🔐 **Backend punya aturan akses.** Supabase Auth, PostgreSQL, RLS, dan RPC bekerja bersama.
+- 🧪 **Eksplorasi dengan Sandbox.** Pelajari alur pembayaran tanpa memakai uang sungguhan.
+- 🛠️ **Tetap milikmu.** Fork, ubah desain, sesuaikan paket, dan kembangkan modul sesuai kebutuhan.
+
+## 🌟 Apa yang sudah tersedia?
+
+| Modul | Yang bisa kamu gunakan |
 | --- | --- |
-| Registrasi/login dan dashboard terlindungi | ✅ Berjalan pada demo |
-| Pembuatan checkout Midtrans Snap | ✅ Diuji di Sandbox |
-| Verifikasi signature webhook | ✅ Diimplementasikan |
-| Validasi nominal dan mata uang IDR | ✅ Diimplementasikan pada database RPC |
-| Atomic fulfillment, row locking, dan deduplikasi event | ✅ Diimplementasikan |
-| Subscription 30 hari setelah pembayaran valid | ✅ Terverifikasi dengan settlement Sandbox |
-| Riwayat transaksi dan contoh gated feature | ✅ Terverifikasi pada dashboard |
-| Pembayaran live/Production | ⏳ Belum diuji |
+| 🔐 Authentication | Registrasi, login, dan session dengan Supabase Auth |
+| 📊 Dashboard | Ringkasan paket dan aktivitas transaksi pengguna |
+| 💎 Plan examples | Contoh paket Free, Pro, dan Enterprise yang dapat disesuaikan |
+| 💳 Checkout | Membuat transaksi Midtrans Snap berdasarkan harga dari database |
+| 🔔 Payment webhook | Verifikasi signature notifikasi Midtrans |
+| ⚙️ Entitlement | Aktivasi akses setelah pembayaran valid melalui PostgreSQL RPC |
+| 🧾 Transaction history | Riwayat order, nominal, metode pembayaran, dan status |
+| 🌗 UI theme | Light mode dan dark mode |
+| 🧪 Quality checks | Unit test, TypeScript check, dan production build |
 
-> **Penting:** “Sandbox Verified” bukan berarti production-ready. Verifikasi yang berhasil mencakup satu alur pembayaran Sandbox. Audit keamanan, pengujian integrasi/concurrency, dan pemeriksaan konfigurasi pada lingkungan milikmu tetap wajib sebelum menerima pembayaran sungguhan.
+## 🎉 Bukti pengujian Sandbox
 
-## ✨ Fitur
+Pada **28 November 2026**, maintainer berhasil menguji satu pembayaran Sandbox:
 
-- 🔐 **Autentikasi** — registrasi, login, dan session menggunakan Supabase Auth.
-- 📊 **Dashboard** — paket aktif dan riwayat transaksi untuk pengguna yang login.
-- 💳 **Midtrans Snap** — membuat order paket berbayar menggunakan harga dari database.
-- 🔔 **Webhook terverifikasi** — memeriksa signature notifikasi; redirect browser bukan bukti pembayaran.
-- ⚛️ **Atomic fulfillment** — RPC PostgreSQL memvalidasi nominal/currency, mengunci transaksi dan profil, serta mencatat event unik untuk mencegah entitlement ganda.
-- 🗓️ **Akses 30 hari** — settlement/capture valid mengaktifkan paket 30 hari; renewal paket sama menambah durasi dari akhir periode aktif.
-- 🧾 **Transaction history** — order ID, paket, nominal, metode, status, dan tanggal.
-- 🔒 **Database access control** — RLS membatasi data profil/transaksi per pengguna; role browser tidak dapat membaca event webhook.
-- 🧪 **CI** — GitHub Actions menjalankan unit tests, TypeScript check, dan production build.
+- Paket: **Pro Builder**
+- Nominal: **Rp149.000**
+- Status Midtrans: settlement
+- Hasil: akun berubah menjadi **Pro / Active**
+- Akses contoh **Pro Analytics** terbuka
+- Transaksi muncul sebagai **Paid** di Transaction History
 
-### Batasan saat ini
+Ini adalah bukti satu alur end-to-end Sandbox yang berhasil — bukan klaim bahwa seluruh skenario pembayaran atau transaksi Production telah teruji.
 
-- Pembayaran yang tersedia adalah **one-time checkout dengan akses 30 hari**, bukan recurring/auto-debit billing.
-- Paket dan fitur dashboard adalah contoh; starter ini tidak otomatis menyediakan seluruh layanan pada deskripsi paket.
-- Refund otomatis, prorata, invoice pajak, usage metering, manajemen tim, dan billing portal lengkap belum tersedia.
-- Demo publik dapat menggunakan konfigurasi Sandbox. Untuk deployment sendiri, gunakan akun, kredensial, dan database milikmu.
+## 🧭 Bagaimana pembayaran bekerja?
+
+```text
+User memilih paket
+       │
+       ▼
+POST /api/payment/create
+       │  autentikasi + harga dari database
+       ▼
+Midtrans Snap Checkout
+       │
+       ▼
+Midtrans mengirim payment notification
+       │
+       ▼
+POST /api/payment/webhook
+       │  validasi signature, nominal, dan currency
+       ▼
+PostgreSQL: fulfill_midtrans_transaction
+       │  lock transaksi/profil + deduplikasi event
+       ▼
+Paket dan masa akses diperbarui
+       │
+       ▼
+Dashboard menampilkan status terbaru
+```
+
+**Prinsip penting:** redirect browser bukan bukti pembayaran. Perubahan status dan pemberian akses bergantung pada notifikasi server Midtrans yang valid.
 
 ## 🧰 Teknologi
 
-| Teknologi | Kegunaan |
+| Teknologi | Peran |
 | --- | --- |
-| Next.js 15 + React 19 | Framework dan UI |
-| TypeScript + Tailwind CSS | Type safety dan styling |
-| Supabase Auth | Autentikasi |
-| Supabase PostgreSQL | Database, RLS, dan RPC |
-| Midtrans Snap | Checkout dan notifikasi pembayaran |
-| Zod | Validasi input/environment |
-| Vitest | Unit tests |
+| [Next.js 15](https://nextjs.org/) + [React 19](https://react.dev/) | Framework aplikasi dan UI |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [Tailwind CSS](https://tailwindcss.com/) | Styling antarmuka |
+| [Supabase Auth](https://supabase.com/) | Autentikasi dan session |
+| [PostgreSQL](https://www.postgresql.org/) | Data, RLS, dan fulfillment RPC |
+| [Midtrans Snap](https://midtrans.com/) | Checkout dan payment notification |
+| [Zod](https://zod.dev/) | Validasi input |
+| [Vitest](https://vitest.dev/) | Unit testing |
 
-## 🚀 Menjalankan secara lokal
+## ⚡ Mulai membangun
 
-**Persyaratan:** Node.js 22+, npm, Git, project Supabase, dan akun Midtrans Sandbox untuk menguji pembayaran.
+**Prasyarat:** Node.js 22+, npm, Git, project Supabase, dan akun Midtrans Sandbox untuk mencoba checkout.
 
-### 1. Clone dan install
+### 1. Clone project
 
 ```bash
 git clone https://github.com/Bagaas-ind/Saas-starter-midtrans.git
@@ -89,22 +118,22 @@ npm install
 
 ### 2. Buat environment file
 
-**Windows PowerShell**
+Windows PowerShell:
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-**Windows CMD**
+Windows CMD:
 ```cmd
 copy .env.example .env.local
 ```
 
-**macOS / Linux**
+macOS / Linux:
 ```bash
 cp .env.example .env.local
 ```
 
-Isi `.env.local` dengan kredensial project milikmu:
+Isi .env.local dengan kredensial milikmu:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
@@ -116,24 +145,24 @@ MIDTRANS_IS_PRODUCTION=false
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Jangan commit `.env.local`. Jangan pernah mengekspos `SUPABASE_SERVICE_ROLE_KEY` atau `MIDTRANS_SERVER_KEY` ke browser/GitHub.
+**Jangan commit .env.local.** SUPABASE_SERVICE_ROLE_KEY dan MIDTRANS_SERVER_KEY adalah secret server-side. Jangan pernah menaruhnya di client code atau membagikannya.
 
-### 3. Siapkan Supabase
+### 3. Siapkan database Supabase
 
-1. Buat project Supabase dan buka **SQL Editor**.
-2. Jalankan seluruh isi [`supabase/schema.sql`](supabase/schema.sql).
-3. Pastikan tabel `plans`, `profiles`, `transactions`, dan `webhook_events` berhasil dibuat.
-4. Pastikan SQL selesai tanpa error.
+1. Buat project di Supabase.
+2. Buka **SQL Editor**.
+3. Jalankan seluruh isi [supabase/schema.sql](supabase/schema.sql).
+4. Pastikan tabel dan fungsi berhasil dibuat tanpa error.
 
-Schema menyiapkan tabel, trigger profil saat signup, paket awal, RLS, grants untuk role aplikasi, dan RPC fulfillment. Jika database sudah berisi tabel/data, backup dan tinjau perubahan sebelum menjalankan schema.
+Schema menyiapkan tabel, trigger profil saat signup, paket contoh, RLS, grants, dan RPC fulfillment. Jika database sudah berisi data, backup dan tinjau perubahan sebelum menjalankan schema.
 
-### 4. Konfigurasi autentikasi
+### 4. Atur URL autentikasi
 
 Di **Supabase → Authentication → URL Configuration**:
-- Site URL: `http://localhost:3000`
-- Allowed Redirect URLs: tambahkan `http://localhost:3000/auth/callback`
+- Site URL: http://localhost:3000
+- Allowed Redirect URLs: http://localhost:3000/auth/callback
 
-Untuk deployment, tambahkan domain production dan callback URL yang sesuai.
+Tambahkan domain dan callback yang sesuai saat deploy.
 
 ### 5. Jalankan aplikasi
 
@@ -141,44 +170,22 @@ Untuk deployment, tambahkan domain production dan callback URL yang sesuai.
 npm run dev
 ```
 
-Buka http://localhost:3000.
+Buka **http://localhost:3000** dan mulai eksplorasi.
 
-## 💸 Pengujian Midtrans Sandbox
+## 💸 Coba pembayaran Sandbox
 
-**Jangan gunakan data pembayaran atau uang sungguhan untuk pengujian.**
+Gunakan kredensial dan metode simulasi dari Midtrans Sandbox — **jangan gunakan uang sungguhan untuk pengujian**.
 
-1. Pilih lingkungan **Sandbox** pada dashboard Midtrans.
-2. Masukkan Sandbox Server Key dan Client Key ke `.env.local`.
-3. Pastikan `MIDTRANS_IS_PRODUCTION=false`.
-4. Atur Payment Notification URL ke `https://YOUR_PUBLIC_HOST/api/payment/webhook`.
-5. Untuk localhost, gunakan HTTPS tunnel karena Midtrans tidak dapat mengirim webhook ke `localhost`.
-6. Restart aplikasi, daftar/login, lalu pilih paket Pro atau Enterprise.
-7. Selesaikan checkout dengan metode dan data simulasi Midtrans Sandbox.
-8. Tunggu notifikasi server dan periksa status transaksi serta paket di dashboard.
+1. Pilih mode Sandbox pada dashboard Midtrans.
+2. Masukkan Sandbox Server Key dan Client Key ke .env.local.
+3. Pastikan MIDTRANS_IS_PRODUCTION=false.
+4. Atur Payment Notification URL menjadi https://YOUR_PUBLIC_HOST/api/payment/webhook.
+5. Untuk localhost, gunakan HTTPS tunnel agar Midtrans dapat mengirim webhook.
+6. Restart aplikasi, login, lalu pilih paket berbayar.
+7. Selesaikan checkout menggunakan data simulasi Sandbox.
+8. Periksa status transaksi dan paket pada dashboard setelah webhook diproses.
 
-### Alur pembayaran
-
-```text
-Pilih paket
-   |
-POST /api/payment/create
-   |  Verifikasi user, baca harga DB, buat Snap order
-   v
-Midtrans Snap Checkout
-   |
-POST /api/payment/webhook
-   |  Validasi payload + signature, IDR, dan nominal
-   v
-fulfill_midtrans_transaction (PostgreSQL RPC)
-   |  Lock order/profile, deduplikasi event,
-   |  update status, grant entitlement satu kali
-   v
-Dashboard: subscription + transaction history
-```
-
-Status pembayaran ditentukan oleh notifikasi server Midtrans dengan signature valid, bukan redirect browser. Jika pemrosesan webhook gagal, endpoint mengembalikan non-2xx agar Midtrans dapat mencoba kembali.
-
-## 🧪 Pemeriksaan lokal
+## 🧪 Jalankan pemeriksaan
 
 ```bash
 npm test
@@ -188,61 +195,76 @@ npm run build
 
 | Perintah | Kegunaan |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm test` | Unit tests |
-| `npx tsc --noEmit` | TypeScript check |
-| `npm run build` | Production build |
-| `npm run start` | Menjalankan production build |
+| npm run dev | Development server |
+| npm test | Unit tests |
+| npx tsc --noEmit | TypeScript check |
+| npm run build | Production build |
+| npm run start | Menjalankan production build |
 
-## 📁 Struktur proyek
+## 🗂️ Struktur project
 
 ```text
 .
-├── .github/workflows/  # CI
-├── docs/assets/        # Logo
+├── .github/workflows/   # CI workflow
+├── docs/assets/         # Project logo
 ├── src/
 │   ├── app/api/payment/ # Checkout dan webhook
 │   ├── app/auth/        # Auth callback
 │   ├── app/dashboard/   # Dashboard dan billing
-│   ├── components/
-│   ├── lib/midtrans/    # Payment logic dan signature
+│   ├── components/      # UI components
+│   ├── lib/midtrans/    # Payment dan signature logic
 │   ├── lib/supabase/    # Supabase clients
 │   └── types/
-├── supabase/schema.sql
+├── supabase/schema.sql  # Database schema dan RPC
 ├── .env.example
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 └── package.json
 ```
 
-## 🔐 Checklist sebelum Production
+## 🧩 Batasan yang perlu kamu tahu
 
-Aplikasi **belum boleh dianggap siap memproses pembayaran live** hanya karena pengujian Sandbox berhasil. Sebelum mengaktifkan Production key, selesaikan setidaknya:
+Transparansi lebih penting daripada badge yang terlihat keren:
+
+- Pembayaran saat ini menggunakan **one-time checkout** dengan masa akses 30 hari — belum recurring billing atau auto-debit.
+- Paket dan fitur dashboard adalah contoh. Starter ini tidak otomatis menyediakan semua layanan pada deskripsi paket.
+- Refund otomatis, prorata, invoice pajak, usage metering, manajemen tim, dan billing portal lengkap belum tersedia.
+- Pengujian yang berhasil dilaporkan di sini adalah satu transaksi Sandbox. Pembayaran live/Production belum diverifikasi.
+
+## 🚦 Sebelum Production
+
+Jangan aktifkan Production key hanya karena Sandbox berhasil. Lengkapi pemeriksaan berikut:
 
 - [ ] Audit keamanan independen untuk auth, API, RLS, RPC, dan secret handling.
-- [ ] Integration test pada project Supabase terpisah, termasuk role/grant dan setup database kosong.
+- [ ] Integration test pada project Supabase terpisah dan database kosong.
 - [ ] Uji webhook duplikat, notifikasi tidak berurutan, retry, dan concurrency.
-- [ ] Verifikasi seluruh status Midtrans: capture/fraud, settlement, deny, cancel, dan expire.
-- [ ] Tambahkan rate limiting, request-size limits, monitoring, dan alerting.
-- [ ] Uji refund, dispute, rekonsiliasi transaksi, dan prosedur customer support.
-- [ ] Siapkan HTTPS/domain/callback Production, backup, rotasi secret, dan privacy policy.
-- [ ] Lakukan end-to-end test aman dengan akun Midtrans Production sebelum menerima pelanggan.
+- [ ] Verifikasi seluruh status Midtrans yang relevan.
+- [ ] Tambahkan rate limiting, batas ukuran request, monitoring, dan alert.
+- [ ] Siapkan proses refund, dispute, rekonsiliasi, dan customer support.
+- [ ] Siapkan HTTPS, domain, callback Production, backup, rotasi secret, dan privacy policy.
+- [ ] Jalankan end-to-end test Production secara aman sebelum menerima pelanggan.
 
-Baca [SECURITY.md](SECURITY.md). Jangan pernah membagikan key atau data pembayaran pelanggan.
+Baca juga [SECURITY.md](SECURITY.md).
 
-## 🤝 Kontribusi
+## 🤝 Ikut membangun
 
-Bug fix, test, dokumentasi, aksesibilitas, dan peningkatan keamanan sangat diterima. Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum berkontribusi.
+Punya ide, menemukan bug, atau ingin memperbaiki dokumentasi? Kontribusi sangat terbuka.
+
+1. Fork repository ini.
+2. Buat branch baru untuk perubahanmu.
+3. Jalankan test dan pemeriksaan yang relevan.
+4. Kirim Pull Request dengan penjelasan yang jelas.
+
+Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum mulai.
 
 ## 📄 Lisensi
 
-[MIT License](LICENSE).
+Project ini menggunakan [MIT License](LICENSE). Silakan gunakan, pelajari, fork, dan kembangkan sesuai ketentuan lisensi.
 
 ---
 
 <div align="center">
-
-**Mulai dari fondasi ini, lalu bangun produk SaaS milikmu sendiri.** ⚡
-
-<sub>Disediakan apa adanya tanpa jaminan. Tinjau, amankan, dan uji aplikasi sebelum digunakan dengan pelanggan sungguhan.</sub>
+  <h3>Less setup. More building. 🚀</h3>
+  <p><strong>Mulai dengan fondasi yang sudah ada. Lanjutkan dengan ide SaaS milikmu.</strong></p>
+  <sub>Dibuat untuk developer yang ingin membangun, bereksperimen, dan belajar dari implementasi nyata.</sub>
 </div>
