@@ -223,3 +223,20 @@ html.dark .hover\\:bg-indigo-700:hover {
 html.dark .ring-indigo-600\\/10 {
   --tw-ring-color: rgb(164 155 255 / 12%) !important;
 }
+
+/* Dark-mode feature icons use restrained tones so accent colors do not compete. */
+html.dark .bg-emerald-50,
+html.dark .bg-amber-50,
+html.dark .bg-sky-50 {
+  background-color: #202020 !important;
+}
+html.dark .text-emerald-600 { color: #8bc9a4 !important; }
+html.dark .text-amber-600 { color: #d7b875 !important; }
+html.dark .text-sky-600 { color: #91bfd5 !important; }
+html.dark .text-indigo-600 { color: #aaa2ff !important; }
+html.dark .bg-indigo-600.text-white { color: #ffffff !important; }
+html.dark .border-amber-100,
+html.dark .border-sky-100,
+html.dark .border-emerald-100 {
+  border-color: #303030 !important;
+}
