@@ -123,6 +123,12 @@ DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING(auth.uid()=id) WITH CHECK(auth.uid()=id);
 DROP POLICY IF EXISTS "Users can view own transactions" ON public.transactions;
 CREATE POLICY "Users can view own transactions" ON public.transactions FOR SELECT USING(auth.uid()=user_id);
+
+-- Explicit table privileges are required in addition to RLS policies.
+-- RLS filters rows; GRANT allows the role to query the table.
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.plans TO anon, authenticated;
+GRANT SELECT ON TABLE public.profiles, public.transactions TO authenticated;
 -- No browser policies are defined for webhook_events: only service_role can access it.
 
 CREATE OR REPLACE FUNCTION public.prevent_profile_plan_tier_self_upgrade()
