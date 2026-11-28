@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
     "Production-ready open-source SaaS starter kit built with Next.js 15 App Router, React 19, TypeScript, Supabase SSR Auth, and Midtrans Snap payments.",
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,9 +33,13 @@ export default function RootLayout({
     : "https://app.sandbox.midtrans.com/snap/snap.js";
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col font-sans">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         {children}
+        <ThemeToggle />
         {midtransClientKey ? (
           <Script
             src={snapScriptUrl}
