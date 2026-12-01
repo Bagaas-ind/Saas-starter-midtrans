@@ -211,16 +211,16 @@ html.dark .text-indigo-400 {
   color: #b4adff !important;
 }
 
-html.dark .dark\\:bg-slate-800 {
+html.dark .dark\:bg-slate-800 {
   background-color: #1c1c1c !important;
 }
 html.dark .bg-indigo-600 {
   background-color: #5d55c8 !important;
 }
-html.dark .hover\\:bg-indigo-700:hover {
+html.dark .hover\:bg-indigo-700:hover {
   background-color: #6d64d8 !important;
 }
-html.dark .ring-indigo-600\\/10 {
+html.dark .ring-indigo-600\/10 {
   --tw-ring-color: rgb(164 155 255 / 12%) !important;
 }
 
