@@ -39,9 +39,8 @@ export async function middleware(request: NextRequest) {
   });
 
   // Refresh session if expired - required for Server Components
-  const {
-    data: { claims },
-  } = await supabase.auth.getClaims();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
 
   const isAuthenticated = Boolean(claims?.sub);
 
