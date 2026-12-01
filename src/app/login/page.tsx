@@ -15,7 +15,15 @@ function LoginForm() {
     requestedPlan === "pro" || requestedPlan === "enterprise"
       ? `/?checkout=${requestedPlan}#pricing`
       : "/dashboard";
-  const redirectTo = searchParams.get("redirectTo") || checkoutRedirect;
+  const requestedRedirect = searchParams.get("redirectTo");
+  // Only accept same-origin relative paths; reject protocol-relative and backslash paths.
+  const redirectTo =
+    requestedRedirect &&
+    requestedRedirect.startsWith("/") &&
+    !requestedRedirect.startsWith("//") &&
+    !requestedRedirect.includes("\\")
+      ? requestedRedirect
+      : checkoutRedirect;
 
   const [mode, setMode] = useState<"signin" | "signup">(initialMode);
   const [fullName, setFullName] = useState("");
