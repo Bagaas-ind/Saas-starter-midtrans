@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,7 +14,7 @@ import {
   Terminal,
   Zap,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/client";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import type { Plan, PlanTier } from "@/types/database";
 
@@ -28,7 +31,7 @@ const FALLBACK_PLANS: Plan[] = [
       "Standard API rate limits",
     ],
     is_popular: false,
-    created_at: new Date().toISOString(),
+    created_at: "2026-01-01T00:00:00.000Z",
   },
   {
     id: "pro",
@@ -71,44 +74,30 @@ function formatRupiah(amount: number): string {
   }).format(amount);
 }
 
-export default async function LandingPage() {
-  let isAuthenticated = false;
-  let currentPlan: PlanTier | null = null;
-  let plans: Plan[] = FALLBACK_PLANS;
+export default function LandingPage() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [currentPlan, setCurrentPlan] = useState<PlanTier | null>(null);
+  const plans = FALLBACK_PLANS;
 
-  try {
-    const supabase = await createClient();
+  useEffect(() => {
+    const supabase = createClient();
+    let active = true;
 
-    // Resolve independent reads together instead of serializing auth and pricing.
-    const [
-      {
-        data: { user },
-      },
-      { data: dbPlans },
-    ] = await Promise.all([
-      supabase.auth.getUser(),
-      supabase.from("plans").select("*").order("price_idr", { ascending: true }),
-    ]);
+    // Read the existing browser session locally; never block the public page
+    // on a Supabase network request.
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) setIsAuthenticated(Boolean(data.session));
+    });
 
-    if (user) {
-      isAuthenticated = true;
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("plan_tier")
-        .eq("id", user.id)
-        .maybeSingle();
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (active) setIsAuthenticated(Boolean(session));
+    });
 
-      if (profile?.plan_tier) {
-        currentPlan = profile.plan_tier as PlanTier;
-      }
-    }
-
-    if (dbPlans && dbPlans.length > 0) {
-      plans = dbPlans as Plan[];
-    }
-  } catch {
-    // Graceful fallback when environment variables are not yet configured locally
-  }
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
