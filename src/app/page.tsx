@@ -183,7 +183,7 @@ export default async function LandingPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden border-b border-slate-200 bg-white">
+        <section className="landing-hero relative isolate overflow-hidden border-b border-slate-200 bg-white">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/70 via-white to-white" />
 
           <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
@@ -241,6 +241,24 @@ export default async function LandingPage() {
                 </div>
               </div>
 
+              <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-white/85 p-3 text-left shadow-xl shadow-indigo-950/5 backdrop-blur sm:grid-cols-3">
+                <div className="rounded-xl bg-indigo-50/80 px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Authentication</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">Supabase SSR</p>
+                  <p className="mt-1 text-xs text-slate-500">Protected user sessions</p>
+                </div>
+                <div className="rounded-xl bg-emerald-50/80 px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Database</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">PostgreSQL + RLS</p>
+                  <p className="mt-1 text-xs text-slate-500">Data access policies</p>
+                </div>
+                <div className="rounded-xl bg-violet-50/80 px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-violet-700">Payments</p>
+                  <p className="mt-2 text-sm font-bold text-slate-900">Midtrans Snap</p>
+                  <p className="mt-1 text-xs text-slate-500">Verified webhook flow</p>
+                </div>
+              </div>
+
               <div className="mt-8">
                 <a
                   href="https://github.com/Bagaas-ind/Saas-starter-midtrans#-checklist-sebelum-produksi"
@@ -257,7 +275,7 @@ export default async function LandingPage() {
         </section>
 
         {/* Features */}
-        <section id="features" className="scroll-mt-20 py-24 sm:py-28">
+        <section id="features" className="landing-features scroll-mt-20 py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-sm font-bold uppercase tracking-widest text-indigo-600">
@@ -310,9 +328,9 @@ export default async function LandingPage() {
                 return (
                   <article
                     key={feature.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                    className="group rounded-2xl border border-slate-200/80 bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-indigo-600">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100 transition group-hover:scale-105">
                       <Icon className="h-6 w-6" />
                     </div>
 
@@ -333,7 +351,7 @@ export default async function LandingPage() {
         {/* Architecture */}
         <section
           id="architecture"
-          className="scroll-mt-20 border-y border-slate-200 bg-white py-24"
+          className="landing-architecture scroll-mt-20 border-y border-slate-200 bg-white py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
@@ -395,7 +413,7 @@ export default async function LandingPage() {
         </section>
 
         {/* Pricing */}
-        <section id="pricing" className="scroll-mt-20 py-24 sm:py-28">
+        <section id="pricing" className="landing-pricing scroll-mt-20 py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-sm font-bold uppercase tracking-widest text-indigo-600">
@@ -419,7 +437,7 @@ export default async function LandingPage() {
                 return (
                   <article
                     key={plan.id}
-                    className={`relative flex flex-col rounded-2xl bg-white p-8 transition duration-200 ${
+                    className={`landing-price-card relative flex flex-col rounded-3xl bg-white p-8 transition duration-200 ${
                       isPopular
                         ? "border-2 border-indigo-600 shadow-xl shadow-indigo-600/10"
                         : "border border-slate-200 shadow-sm hover:shadow-lg"
