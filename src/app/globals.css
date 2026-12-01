@@ -303,7 +303,7 @@ a {
 .landing-features {
   background: linear-gradient(180deg, #f7f8ff 0%, #ffffff 100%);
 }
-.landing-features .grid > div,
+.landing-features .grid > article,
 .landing-price-card {
   border-radius: 1.25rem;
   box-shadow: 0 12px 34px rgb(24 24 48 / 5%);
@@ -341,3 +341,19 @@ html.dark .landing-pricing {
   background: linear-gradient(180deg, #0b0b12 0%, #101018 100%);
 }
 html.dark .landing-hero::before { opacity: .18; }
+
+/* Landing refresh: stronger section rhythm, clearer hierarchy, softer depth. */
+.landing-hero { min-height: 660px; background: radial-gradient(ellipse at 50% -10%, rgb(99 102 241 / 20%), transparent 58%), linear-gradient(180deg, #fff 0%, #f7f8ff 100%); }
+.landing-features .grid > article { min-height: 245px; border-radius: 1.35rem; }
+.landing-features .grid > article h3 { letter-spacing: -.02em; }
+.landing-architecture { background: radial-gradient(ellipse at 0% 50%, rgb(99 102 241 / 5%), transparent 42%), #fff; }
+.landing-price-card { min-height: 490px; }
+.landing-price-card:has(.bg-indigo-600) { transform: translateY(-8px); background: linear-gradient(180deg, #fff 0%, #faf9ff 100%); }
+@media (max-width: 1023px) { .landing-price-card:has(.bg-indigo-600) { transform: none; } }
+@media (max-width: 640px) { .landing-hero { min-height: auto; } .landing-price-card { min-height: auto; } }
+html.dark .landing-hero { background: radial-gradient(ellipse at 50% -10%, rgb(99 102 241 / 24%), transparent 58%), linear-gradient(180deg, #09090b 0%, #10101a 100%); }
+html.dark .landing-architecture { background: #0b0b0d; }
+html.dark .landing-price-card:has(.bg-indigo-600) { background: linear-gradient(180deg, #14131d 0%, #101018 100%); }
+html.dark .landing-hero .bg-indigo-50\/80 { background: #211e35; }
+html.dark .landing-hero .bg-emerald-50\/80 { background: #10251c; }
+html.dark .landing-hero .bg-violet-50\/80 { background: #211b32; }
