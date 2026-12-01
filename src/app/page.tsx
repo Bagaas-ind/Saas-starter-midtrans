@@ -5,6 +5,7 @@ import {
   CreditCard,
   Database,
   Layers,
+  Receipt,
   Lock,
   ShieldCheck,
   Sparkles,
