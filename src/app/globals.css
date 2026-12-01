@@ -443,3 +443,81 @@ html.dark .landing-shell footer a,html.dark .landing-shell footer p { color:#aab
  .landing-preview-wrap { max-width:100%; }
  .landing-plan { min-height:0; }
 }
+
+
+/* Landing page dark-mode contrast fixes */
+html.dark .landing-shell .landing-stage h1,
+html.dark .landing-shell .landing-stage h1.text-slate-950,
+html.dark .landing-shell .landing-pricing-section h2,
+html.dark .landing-shell .landing-feature-section h2 {
+  color: #f4f4f5 !important;
+}
+
+html.dark .landing-shell .landing-stage h1 .landing-gradient-text {
+  background: none;
+  color: #c4c0ff;
+  -webkit-text-fill-color: #c4c0ff;
+}
+
+html.dark .landing-shell .landing-plan .text-slate-950,
+html.dark .landing-shell .landing-plan span.text-slate-950 {
+  color: #f4f4f5 !important;
+}
+
+html.dark .landing-shell .landing-plan:not(.landing-plan-featured) {
+  background: #14161d;
+  border-color: #303440;
+}
+
+html.dark .landing-shell .landing-plan:not(.landing-plan-featured) .text-slate-500,
+html.dark .landing-shell .landing-plan:not(.landing-plan-featured) .text-slate-400 {
+  color: #aeb5c2 !important;
+}
+
+html.dark .landing-shell .landing-preview {
+  background: #111318;
+  border-color: #30343d;
+  color: #f4f4f5;
+}
+
+html.dark .landing-shell .landing-preview .bg-slate-50\/70 {
+  background: #20242d !important;
+}
+
+html.dark .landing-shell .landing-preview .bg-slate-200 {
+  background: #343a46 !important;
+}
+
+html.dark .landing-shell .landing-preview .border-slate-200 {
+  border-color: #343a46 !important;
+}
+
+html.dark .landing-shell .landing-preview .text-slate-900,
+html.dark .landing-shell .landing-preview .text-slate-800,
+html.dark .landing-shell .landing-preview .text-slate-700 {
+  color: #f1f3f6 !important;
+}
+
+html.dark .landing-shell .landing-preview .text-slate-600,
+html.dark .landing-shell .landing-preview .text-slate-500 {
+  color: #b2bac7 !important;
+}
+
+html.dark .landing-shell .landing-preview .text-slate-400 {
+  color: #929baa !important;
+}
+
+html.dark .landing-shell .landing-preview .bg-slate-100 {
+  background: #292f39 !important;
+}
+
+html.dark .landing-shell .landing-nav .text-slate-600,
+html.dark .landing-shell .landing-nav .text-slate-500 {
+  color: #b8bfca !important;
+}
+
+html.dark .landing-shell .landing-stage .text-slate-950,
+html.dark .landing-shell .landing-pricing-section .text-slate-950,
+html.dark .landing-shell .landing-feature-section .text-slate-950 {
+  color: #f4f4f5 !important;
+}
