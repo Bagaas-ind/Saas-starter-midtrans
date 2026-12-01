@@ -64,8 +64,8 @@ export async function middleware(request: NextRequest) {
 }
 
 // Supabase session validation is intentionally limited to routes that need it.
- // Public landing-page assets and marketing sections should never wait for an
- // authentication network round-trip.
+// Public landing-page assets and marketing sections should never wait for an
+// authentication network round-trip.
 export const config = {
   matcher: ["/dashboard/:path*", "/login"],
 };
