@@ -17,13 +17,13 @@ function Badge({ status }: { status: string }) {
 export default async function BillingPage() {
  const supabase = await createClient();
  const adminSupabase = createAdminClient();
- const { data: { user } } = await supabase.auth.getUser();
- if (!user) redirect("/login");
- const [entitlements, profileResult, plansResult, txResult] = await Promise.all([
-  getUserEntitlements(),
-  supabase.from("profiles").select("plan_tier").eq("id", user.id).maybeSingle(),
+ const { data: { claims } } = await supabase.auth.getClaims();
+ const userId = claims?.sub;
+ if (!userId) redirect("/login");
+ const [entitlements, plansResult, txResult] = await Promise.all([
+  getUserEntitlements(userId),
   adminSupabase.from("plans").select("id,name,description,price_idr,is_popular").order("price_idr"),
-  supabase.from("transactions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
+  supabase.from("transactions").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(50),
  ]);
  const transactions = (txResult.data ?? []) as Transaction[];
  if (plansResult.error) {
@@ -37,7 +37,7 @@ export default async function BillingPage() {
  const plans = plansResult.data ?? [];
  const paidPlans = plans.filter(p => p.price_idr > 0);
  const currentTier = entitlements.effectiveTier;
- const profileTier = (profileResult.data?.plan_tier ?? "free") as PlanTier;
+ const profileTier = entitlements.planTier;
  return <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
   <div className="mx-auto max-w-6xl">
    <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
