@@ -44,7 +44,7 @@ export default function RootLayout({
           <Script
             src={snapScriptUrl}
             data-client-key={midtransClientKey}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         ) : null}
       </body>
