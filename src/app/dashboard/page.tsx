@@ -85,7 +85,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   const profile: Profile = (profileData as Profile | null) ?? {
     id: userId,
-    email: typeof claims.email === "string" ? claims.email : "",
+    email: typeof claims?.email === "string" ? claims.email : "",
     full_name: "Builder",
     plan_tier: "free",
     created_at: new Date().toISOString(),
