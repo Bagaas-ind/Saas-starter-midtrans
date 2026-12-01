@@ -40,13 +40,15 @@ export async function middleware(request: NextRequest) {
 
   // Refresh session if expired - required for Server Components
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { claims },
+  } = await supabase.auth.getClaims();
+
+  const isAuthenticated = Boolean(claims?.sub);
 
   const pathname = request.nextUrl.pathname;
 
   // Protect /dashboard routes
-  if (pathname.startsWith("/dashboard") && !user) {
+  if (pathname.startsWith("/dashboard") && !isAuthenticated) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("redirectTo", pathname);
@@ -54,7 +56,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // Redirect authenticated users away from /login to /dashboard
-  if (pathname === "/login" && user) {
+  if (pathname === "/login" && isAuthenticated) {
     const dashboardUrl = request.nextUrl.clone();
     dashboardUrl.pathname = "/dashboard";
     return NextResponse.redirect(dashboardUrl);
