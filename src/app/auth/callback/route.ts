@@ -6,8 +6,21 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const next = searchParams.get("next") ?? "/dashboard";
 
-  // Ensure redirect path stays internal
-  const safeNext = next.startsWith("/") ? next : "/dashboard";
+  // Resolve against the request origin and reject external/protocol-relative redirects.
+  let safeNext = "/dashboard";
+  try {
+    const destination = new URL(next, origin);
+    if (
+      next.startsWith("/") &&
+      !next.startsWith("//") &&
+      !next.includes("\\") &&
+      destination.origin === origin
+    ) {
+      safeNext = `${destination.pathname}${destination.search}${destination.hash}`;
+    }
+  } catch {
+    // Keep the safe dashboard fallback.
+  }
 
   if (code) {
     const supabase = await createClient();

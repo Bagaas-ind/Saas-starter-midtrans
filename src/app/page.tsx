@@ -82,28 +82,29 @@ async function getLandingData() {
   try {
     const supabase = await createClient();
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    // Verify the session from its JWT claims and load public pricing concurrently.
+    const [{ data: claimsData }, { data: dbPlans }] = await Promise.all([
+      supabase.auth.getClaims(),
+      supabase
+        .from("plans")
+        .select("*")
+        .order("price_idr", { ascending: true }),
+    ]);
 
-    if (user) {
+    const userId = claimsData?.claims?.sub;
+    if (userId) {
       isAuthenticated = true;
 
       const { data: profile } = await supabase
         .from("profiles")
         .select("plan_tier")
-        .eq("id", user.id)
+        .eq("id", userId)
         .maybeSingle();
 
       if (profile?.plan_tier) {
         currentPlan = profile.plan_tier as PlanTier;
       }
     }
-
-    const { data: dbPlans } = await supabase
-      .from("plans")
-      .select("*")
-      .order("price_idr", { ascending: true });
 
     if (dbPlans?.length) {
       plans = dbPlans as Plan[];
