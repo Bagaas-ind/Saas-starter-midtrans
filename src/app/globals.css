@@ -521,3 +521,91 @@ html.dark .landing-shell .landing-pricing-section .text-slate-950,
 html.dark .landing-shell .landing-feature-section .text-slate-950 {
   color: #f4f4f5 !important;
 }
+
+
+/* Scroll performance: keep below-the-fold sections cheap to paint. */
+@media (min-width: 768px) {
+  .landing-feature-section,
+  .landing-flow-section,
+  .landing-pricing-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+/* Avoid expensive backdrop/filter compositing while scrolling. */
+.landing-nav,
+.landing-flow-section .backdrop-blur,
+.landing-flow-section .backdrop-blur-sm {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.landing-nav {
+  background: #fff !important;
+  background-color: #fff !important;
+}
+
+html.dark .landing-nav {
+  background: #0a0b12 !important;
+  background-color: #0a0b12 !important;
+}
+
+.landing-orb {
+  filter: none !important;
+  opacity: .7;
+}
+
+.landing-capability .capability-glow {
+  display: none !important;
+}
+
+.landing-capability,
+.landing-plan {
+  transition-property: border-color, box-shadow !important;
+  transition-duration: 160ms !important;
+}
+
+.landing-capability:hover,
+.landing-plan:hover {
+  transform: none !important;
+}
+
+.landing-plan-featured {
+  transform: none !important;
+}
+
+.landing-flow-section > div > div {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
+}
+
+@media (max-width: 767px) {
+  .landing-feature-section,
+  .landing-flow-section,
+  .landing-pricing-section {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
+  }
+
+  .landing-nav {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .landing-capability,
+  .landing-plan,
+  .landing-preview,
+  .landing-orb {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
