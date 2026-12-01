@@ -65,28 +65,27 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const supabase = await createClient();
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { claims },
+  } = await supabase.auth.getClaims();
 
-  if (!user) {
-    redirect("/login");
-  }
+  const userId = claims?.sub;
+  if (!userId) redirect("/login");
 
   const [{ data: profileData }, { data: plansData }, { data: transactionsData }] =
     await Promise.all([
-      supabase.from("profiles").select("*").eq("id", user.id).single(),
+      supabase.from("profiles").select("*").eq("id", userId).single(),
       supabase.from("plans").select("*").order("price_idr", { ascending: true }),
       supabase
         .from("transactions")
         .select("*")
-        .eq("user_id", user.id)
+        .eq("user_id", userId)
         .order("created_at", { ascending: false }),
     ]);
 
   const profile: Profile = (profileData as Profile | null) ?? {
-    id: user.id,
-    email: user.email ?? "",
-    full_name: user.user_metadata?.full_name ?? "Builder",
+    id: userId,
+    email: typeof claims.email === "string" ? claims.email : "",
+    full_name: "Builder",
     plan_tier: "free",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
