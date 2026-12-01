@@ -25,24 +25,24 @@ function freeEntitlements(): UserEntitlements {
 export async function getUserEntitlements(): Promise<UserEntitlements> {
   const supabase = await createClient();
   const {
-    data: { user },
+    data: { claims },
     error: authError,
-  } = await supabase.auth.getUser();
+  } = await supabase.auth.getClaims();
 
-  if (authError) {
-    console.error("[subscription] Failed to verify the current user session.", {
-      code: authError.code,
-      message: authError.message,
-    });
+  if (authError || !claims?.sub) {
+    if (authError) {
+      console.error("[subscription] Failed to verify the current user session.", {
+        code: authError.code,
+        message: authError.message,
+      });
+    }
     redirect("/login");
   }
-
-  if (!user) redirect("/login");
 
   const { data, error } = await supabase
     .from("profiles")
     .select("plan_tier,subscription_status,current_period_end")
-    .eq("id", user.id)
+    .eq("id", claims.sub)
     .maybeSingle();
 
   if (error) {
