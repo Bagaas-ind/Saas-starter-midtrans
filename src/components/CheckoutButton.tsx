@@ -21,6 +21,54 @@ declare global {
   }
 }
 
+let snapScriptPromise: Promise<void> | null = null;
+
+function loadMidtransSnap(): Promise<void> {
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("Midtrans checkout is only available in the browser."));
+  }
+
+  if (window.snap) return Promise.resolve();
+  if (snapScriptPromise) return snapScriptPromise;
+
+  const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY;
+  if (!clientKey) {
+    return Promise.reject(new Error("Midtrans client key is not configured."));
+  }
+
+  snapScriptPromise = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    const isSandbox = clientKey.startsWith("SB-");
+
+    script.id = "midtrans-snap-script";
+    script.src = isSandbox
+      ? "https://app.sandbox.midtrans.com/snap/snap.js"
+      : "https://app.midtrans.com/snap/snap.js";
+    script.async = true;
+    script.dataset.clientKey = clientKey;
+
+    script.onload = () => {
+      if (window.snap) {
+        resolve();
+      } else {
+        snapScriptPromise = null;
+        script.remove();
+        reject(new Error("Midtrans Snap loaded, but its checkout API is unavailable."));
+      }
+    };
+
+    script.onerror = () => {
+      snapScriptPromise = null;
+      script.remove();
+      reject(new Error("Unable to load Midtrans. Check your connection and try again."));
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return snapScriptPromise;
+}
+
 interface CheckoutButtonProps {
   planId: PlanTier;
   planName: string;
@@ -68,13 +116,18 @@ export function CheckoutButton({
 
     try {
       setLoading(true);
-      const response = await fetch("/api/payment/create", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ planId }),
-      });
+      // Start loading Snap and creating the transaction together. The
+      // payment SDK is fetched only after a user explicitly starts checkout.
+      const [response] = await Promise.all([
+        fetch("/api/payment/create", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ planId }),
+        }),
+        loadMidtransSnap(),
+      ]);
 
       const data = await response.json();
 
