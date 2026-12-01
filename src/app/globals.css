@@ -410,3 +410,36 @@ html.dark .landing-capability p,html.dark .landing-plan:not(.landing-plan-featur
 html.dark .landing-plan:not(.landing-plan-featured) .bg-slate-100 { background:#252a38; }
 html.dark .landing-shell footer { background:#0b0d14;border-color:#292d3c; }
 html.dark .landing-shell footer a,html.dark .landing-shell footer p { color:#aab1c2; }
+
+
+/* Refined, restrained landing page palette */
+.landing-stage { background:linear-gradient(135deg,#f8f9fb 0%,#f1f3f7 52%,#fafbfc 100%); }
+.landing-orb-one { background:radial-gradient(circle,rgba(91,107,143,.09),transparent 70%); }
+.landing-orb-two { background:radial-gradient(circle,rgba(100,116,139,.07),transparent 70%); }
+.landing-gradient-text { background:linear-gradient(105deg,#475569 0%,#64748b 58%,#52627d 100%);-webkit-background-clip:text;background-clip:text;color:transparent; }
+.landing-preview-wrap { perspective:none; }
+.landing-preview { transform:none; }
+.landing-preview-glow { display:none; }
+.landing-feature-section { background:#fff; }
+.landing-capability { min-height:280px; box-shadow:0 3px 14px rgba(15,23,42,.035); }
+.landing-capability:hover { box-shadow:0 12px 28px rgba(15,23,42,.07); }
+.capability-glow { display:none; }
+.landing-flow-section { background:linear-gradient(145deg,#263244 0%,#1f2937 100%); }
+.landing-pricing-section { background:#f7f8fa; }
+.landing-plan-featured { border:1px solid #64748b;background:linear-gradient(155deg,#344256 0%,#293649 100%);box-shadow:0 14px 35px rgba(30,41,59,.12); }
+.landing-plan-featured > div:first-of-type p:first-child { color:#d5deea; }
+.landing-plan-featured > div:first-of-type p:last-child { color:#d1d8e2; }
+.landing-plan-featured > div:nth-of-type(2) span:first-child { color:#fff; }
+.landing-plan-featured > div:nth-of-type(2) span:last-child { color:#cbd5e1; }
+.landing-plan-featured ul li { color:#e2e8f0; }
+.landing-nav a { transition:color .18s ease; }
+@media(min-width:1024px) {
+ .landing-stage h1 { font-size:clamp(3.25rem,5vw,4.25rem); line-height:1.06; letter-spacing:-.055em; }
+}
+.landing-feature-section h2,.landing-flow-section h2,.landing-pricing-section h2 { letter-spacing:-.04em; }
+.landing-shell main p { text-wrap:pretty; }
+.landing-shell .landing-preview p { text-wrap:initial; }
+@media(max-width:767px) {
+ .landing-preview-wrap { max-width:100%; }
+ .landing-plan { min-height:0; }
+}

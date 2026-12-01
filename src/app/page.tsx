@@ -5,6 +5,7 @@ import {
   CreditCard,
   Database,
   Layers,
+  Receipt,
   Lock,
   ShieldCheck,
   Sparkles,
@@ -175,33 +176,34 @@ export default async function LandingPage() {
               </div>
             </div>
 
-            <div className="landing-preview-wrap relative mx-auto w-full max-w-[620px]">
-              <div className="landing-preview-glow" />
-              <div className="landing-preview relative rounded-[28px] border border-white/80 bg-white p-3 shadow-[0_35px_100px_rgba(54,47,130,.18)] sm:p-4">
-                <div className="flex items-center justify-between border-b border-slate-100 px-3 pb-4 pt-2">
-                  <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-[10px] font-semibold text-slate-500">app.saas-starter.dev</span>
-                  <span className="h-2 w-8 rounded-full bg-slate-100" />
+            <div className="landing-preview-wrap relative mx-auto w-full max-w-[590px]">
+              <div className="landing-preview relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,.09)]">
+                <div className="flex h-12 items-center justify-between border-b border-slate-200 px-4 sm:px-5">
+                  <div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white"><Layers className="h-3.5 w-3.5"/></span><span className="text-xs font-bold tracking-tight text-slate-800">saas-starter</span></div>
+                  <div className="flex items-center gap-3"><span className="hidden text-[10px] text-slate-500 sm:inline">builder@example.com</span><span className="rounded-md border border-slate-200 px-2 py-1 text-[9px] font-semibold text-slate-600">Sign out</span></div>
                 </div>
-                <div className="grid grid-cols-[138px_1fr] gap-3 pt-3 sm:grid-cols-[158px_1fr] sm:gap-4">
-                  <aside className="rounded-2xl bg-slate-950 p-3 text-white sm:p-4">
-                    <div className="mb-7 flex items-center gap-2 text-xs font-extrabold"><span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500"><Layers className="h-3.5 w-3.5" /></span> workspace</div>
-                    {["Overview","Projects","Customers","Billing","Settings"].map((item,i)=><div key={item} className={`mb-2 flex items-center gap-2 rounded-lg px-2 py-2 text-[10px] font-semibold ${i===0?"bg-indigo-500 text-white":"text-slate-400"}`}><span className="h-1.5 w-1.5 rounded-full bg-current" />{item}</div>)}
-                    <div className="mt-10 rounded-xl border border-white/10 bg-white/5 p-3"><p className="text-[9px] text-slate-400">CURRENT PLAN</p><p className="mt-1 text-xs font-bold">Pro Builder</p><div className="mt-2 h-1 rounded-full bg-white/10"><div className="h-1 w-3/4 rounded-full bg-indigo-400" /></div></div>
-                  </aside>
-                  <div className="min-w-0 p-1 sm:p-2">
-                    <div className="flex items-center justify-between"><div><p className="text-[10px] font-medium text-slate-400">MONDAY, OVERVIEW</p><h3 className="mt-1 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">Good morning 👋</h3></div><div className="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500" /></div>
-                    <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
-                      <div className="rounded-xl border border-slate-100 bg-slate-50 p-3"><p className="text-[9px] font-semibold text-slate-400">TOTAL REVENUE</p><p className="mt-1 text-base font-black text-slate-900 sm:text-xl">Rp 8.4M</p><p className="mt-1 text-[9px] font-bold text-emerald-600">↗ 12.8% this month</p></div>
-                      <div className="rounded-xl border border-slate-100 bg-slate-50 p-3"><p className="text-[9px] font-semibold text-slate-400">ACTIVE USERS</p><p className="mt-1 text-base font-black text-slate-900 sm:text-xl">1,284</p><p className="mt-1 text-[9px] font-bold text-emerald-600">↗ 8.2% this month</p></div>
+                <div className="p-4 sm:p-5">
+                  <div className="mb-4"><p className="text-[9px] font-medium uppercase tracking-wide text-slate-400">Account overview</p><h3 className="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">Welcome back, Builder</h3><p className="mt-1 text-[10px] text-slate-500 sm:text-[11px]">Manage your active subscription plan and billing history.</p></div>
+                  <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr]">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                      <div className="flex items-center justify-between gap-1"><p className="text-[8px] font-bold uppercase tracking-wide text-slate-500">Current subscription</p><span className="rounded-full bg-slate-200 px-2 py-0.5 text-[8px] font-bold uppercase text-slate-600">Free</span></div>
+                      <p className="mt-3 text-sm font-bold capitalize text-slate-900">Starter Free</p><p className="mt-1 text-[9px] leading-4 text-slate-500">Your current plan. Upgrade anytime for more features.</p>
+                      <div className="mt-3 border-t border-slate-200 pt-2 text-[8px] text-slate-400">Account subscription</div>
                     </div>
-                    <div className="mt-3 rounded-xl border border-slate-100 p-3 sm:p-4"><div className="flex items-center justify-between"><p className="text-[10px] font-bold text-slate-700">Revenue overview</p><span className="text-[9px] text-slate-400">Last 7 days</span></div><div className="mt-4 flex h-24 items-end gap-2 sm:h-28">{[35,52,42,70,55,83,64,96,72,88,67,100].map((h,i)=><div key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-indigo-600 to-violet-400" style={{height:`${h}%`,opacity:.55+i*.035}} />)}</div><div className="mt-2 flex justify-between text-[8px] text-slate-400"><span>MON</span><span>WED</span><span>FRI</span><span>SUN</span></div></div>
-                    <div className="mt-3 flex items-center justify-between rounded-xl bg-emerald-50 px-3 py-3"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"><Check className="h-4 w-4" /></span><div><p className="text-[9px] font-bold text-emerald-900">Payment received</p><p className="text-[8px] text-emerald-700">Midtrans · QRIS</p></div></div><span className="text-[10px] font-extrabold text-emerald-800">+ Rp149K</span></div>
+                    <div className="rounded-xl border border-slate-200 p-3">
+                      <p className="text-[9px] font-bold text-slate-700">Pro Builder</p><p className="mt-2 text-base font-bold text-slate-900">Rp 149.000</p><p className="mt-1 text-[9px] text-slate-500">One-time plan purchase</p><div className="mt-3 rounded-md bg-indigo-600 px-2 py-1.5 text-center text-[9px] font-semibold text-white">Choose plan</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 p-3">
+                      <p className="text-[9px] font-bold text-slate-700">Scale Team</p><p className="mt-2 text-base font-bold text-slate-900">Rp 499.000</p><p className="mt-1 text-[9px] text-slate-500">One-time plan purchase</p><div className="mt-3 rounded-md border border-slate-200 px-2 py-1.5 text-center text-[9px] font-semibold text-slate-600">Choose plan</div>
+                    </div>
+                  </div>
+                  <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                    <div className="flex items-center justify-between border-b border-slate-200 px-3 py-3"><div className="flex items-center gap-2"><Receipt className="h-3.5 w-3.5 text-slate-500"/><p className="text-[10px] font-bold text-slate-800">Transaction history</p></div><span className="text-[8px] text-slate-400">0 records</span></div>
+                    <div className="flex items-center gap-3 px-3 py-4"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><CreditCard className="h-4 w-4"/></span><div><p className="text-[9px] font-semibold text-slate-700">No transactions yet</p><p className="mt-0.5 text-[8px] text-slate-400">Payments made through Midtrans appear here.</p></div></div>
                   </div>
                 </div>
               </div>
-              <div className="landing-float-card absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:flex"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><ShieldCheck className="h-5 w-5" /></span><div><p className="text-xs font-extrabold text-slate-900">Secure by design</p><p className="mt-0.5 text-[10px] text-slate-500">RLS · SSR · Verified webhook</p></div></div>
-              <div className="landing-float-tag absolute -right-3 top-10 hidden rounded-xl bg-slate-950 px-4 py-3 text-xs font-bold text-white shadow-xl sm:block">Built for builders <Sparkles className="ml-1 inline h-3.5 w-3.5 text-amber-300" /></div>
+              <p className="mt-3 text-center text-[9px] font-medium tracking-wide text-slate-400">DASHBOARD PREVIEW · REFLECTS IMPLEMENTED ACCOUNT & BILLING UI</p>
             </div>
           </div>
           <div className="border-y border-indigo-100/70 bg-white/75">
