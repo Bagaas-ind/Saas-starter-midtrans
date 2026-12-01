@@ -116,18 +116,18 @@ export function CheckoutButton({
 
     try {
       setLoading(true);
-      // Start loading Snap and creating the transaction together. The
-      // payment SDK is fetched only after a user explicitly starts checkout.
-      const [response] = await Promise.all([
-        fetch("/api/payment/create", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ planId }),
-        }),
-        loadMidtransSnap(),
-      ]);
+      // Load the payment SDK only after an explicit checkout action.
+      // Do this before creating the pending transaction to avoid orphaned
+      // pending records if the third-party script cannot be loaded.
+      await loadMidtransSnap();
+
+      const response = await fetch("/api/payment/create", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ planId }),
+      });
 
       const data = await response.json();
 
