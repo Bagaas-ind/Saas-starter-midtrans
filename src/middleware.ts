@@ -63,8 +63,9 @@ export async function middleware(request: NextRequest) {
   return supabaseResponse;
 }
 
+// Supabase session validation is intentionally limited to routes that need it.
+ // Public landing-page assets and marketing sections should never wait for an
+ // authentication network round-trip.
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  matcher: ["/dashboard/:path*", "/login"],
 };
