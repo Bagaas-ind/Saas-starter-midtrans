@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import type { PlanTier } from "@/types/database";
@@ -96,7 +96,7 @@ export function CheckoutButton({
   const isCurrentPlan = isAuthenticated && currentPlan === planId;
   const isFreePlan = priceIdr === 0 || planId === "free";
 
-  const handleCheckout = async () => {
+  const handleCheckout = useCallback(async () => {
     setErrorMessage(null);
 
     if (!isAuthenticated) {
@@ -165,7 +165,7 @@ export function CheckoutButton({
     } finally {
       setLoading(false);
     }
-  };
+  }, [isAuthenticated, isCurrentPlan, isFreePlan, planId, router]);
 
   useEffect(() => {
     if (
