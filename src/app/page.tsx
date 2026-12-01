@@ -166,7 +166,7 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden border-b border-slate-200 bg-white py-20 sm:py-28">
+        <section className="landing-hero relative overflow-hidden border-b border-slate-200 bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
@@ -232,7 +232,7 @@ export default function LandingPage() {
         </section>
 
         {/* Feature Grid */}
-        <section id="features" className="py-20 sm:py-24">
+        <section id="features" className="landing-features py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="text-base font-semibold uppercase tracking-wider text-indigo-600">
@@ -307,7 +307,7 @@ export default function LandingPage() {
         {/* Architecture Highlight */}
         <section
           id="architecture"
-          className="border-y border-slate-200 bg-white py-16"
+          className="landing-architecture border-y border-slate-200 bg-white py-16"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl bg-slate-900 p-6 text-slate-200 shadow-lg sm:p-8">
@@ -331,7 +331,7 @@ export default function LandingPage() {
         </section>
 
         {/* Interactive Pricing Table */}
-        <section id="pricing" className="py-20 sm:py-24">
+        <section id="pricing" className="landing-pricing py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="text-base font-semibold uppercase tracking-wider text-indigo-600">
@@ -352,7 +352,7 @@ export default function LandingPage() {
                 return (
                   <div
                     key={plan.id}
-                    className={`relative flex flex-col rounded-2xl bg-white p-8 shadow-sm transition ${
+                    className={`landing-price-card relative flex flex-col rounded-2xl bg-white p-8 shadow-sm transition ${
                       isPopular
                         ? "border-2 border-indigo-600 ring-4 ring-indigo-600/10"
                         : "border border-slate-200"
