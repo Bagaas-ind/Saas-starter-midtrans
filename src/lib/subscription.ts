@@ -27,10 +27,8 @@ export async function getUserEntitlements(verifiedUserId?: string): Promise<User
   let userId = verifiedUserId;
 
   if (!userId) {
-    const {
-      data: { claims },
-      error: authError,
-    } = await supabase.auth.getClaims();
+    const { data: claimsData, error: authError } = await supabase.auth.getClaims();
+    const claims = claimsData?.claims;
 
     if (authError || !claims?.sub) {
       if (authError) {
