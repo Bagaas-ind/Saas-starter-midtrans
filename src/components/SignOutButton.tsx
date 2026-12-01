@@ -8,13 +8,26 @@ import { createClient } from "@/lib/supabase/client";
 export function SignOutButton() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSignOut = async () => {
     setLoading(true);
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.push("/");
-    router.refresh();
+    setError(null);
+
+    try {
+      const supabase = createClient();
+      const { error: signOutError } = await supabase.auth.signOut();
+
+      if (signOutError) {
+        throw signOutError;
+      }
+
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setError("Sign out failed. Please try again.");
+      setLoading(false);
+    }
   };
 
   return (
@@ -30,6 +43,7 @@ export function SignOutButton() {
         <LogOut className="h-4 w-4" />
       )}
       <span>Sign Out</span>
+      {error && <span role="alert" className="sr-only">{error}</span>}
     </button>
   );
 }
