@@ -78,9 +78,17 @@ export default async function LandingPage() {
 
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+
+    // Resolve independent reads together instead of serializing auth and pricing.
+    const [
+      {
+        data: { user },
+      },
+      { data: dbPlans },
+    ] = await Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("plans").select("*").order("price_idr", { ascending: true }),
+    ]);
 
     if (user) {
       isAuthenticated = true;
@@ -88,17 +96,12 @@ export default async function LandingPage() {
         .from("profiles")
         .select("plan_tier")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
 
       if (profile?.plan_tier) {
         currentPlan = profile.plan_tier as PlanTier;
       }
     }
-
-    const { data: dbPlans } = await supabase
-      .from("plans")
-      .select("*")
-      .order("price_idr", { ascending: true });
 
     if (dbPlans && dbPlans.length > 0) {
       plans = dbPlans as Plan[];
@@ -162,6 +165,15 @@ export default async function LandingPage() {
           </div>
         </div>
       </header>
+
+      <nav
+        aria-label="Mobile navigation"
+        className="flex items-center justify-center gap-7 border-b border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-600 md:hidden"
+      >
+        <a href="#features" className="transition hover:text-indigo-600">Features</a>
+        <a href="#architecture" className="transition hover:text-indigo-600">Stack</a>
+        <a href="#pricing" className="transition hover:text-indigo-600">Pricing</a>
+      </nav>
 
       <main className="flex-1">
         {/* Hero Section */}
