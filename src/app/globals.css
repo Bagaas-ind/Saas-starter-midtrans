@@ -268,3 +268,76 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Landing page visual system */
+.landing-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgb(99 102 241 / 17%), transparent 58%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8ff 100%);
+}
+.landing-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .34;
+  background-image:
+    linear-gradient(rgb(99 102 241 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 102 241 / 8%) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+.landing-hero h1 {
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+.landing-hero h1 span {
+  background: linear-gradient(105deg, #5145cd 10%, #8b5cf6 55%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.landing-features {
+  background: linear-gradient(180deg, #f7f8ff 0%, #ffffff 100%);
+}
+.landing-features .grid > div,
+.landing-price-card {
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 34px rgb(24 24 48 / 5%);
+}
+.landing-price-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.landing-price-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 48px rgb(49 46 129 / 12%);
+}
+.landing-price-card:has(.bg-indigo-600) {
+  box-shadow: 0 18px 48px rgb(79 70 229 / 12%);
+}
+.landing-architecture > div > div {
+  background-image: radial-gradient(ellipse at 100% 0%, rgb(99 102 241 / 22%), transparent 55%);
+  border: 1px solid rgb(148 163 184 / 18%);
+}
+.landing-pricing {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 7%), transparent 58%),
+    #f8f9ff;
+}
+@media (max-width: 640px) {
+  .landing-hero h1 { letter-spacing: -.045em; }
+  .landing-price-card:hover { transform: none; }
+}
+html.dark .landing-hero {
+  background:
+    radial-gradient(ellipse at 50% -15%, rgb(99 102 241 / 22%), transparent 58%),
+    linear-gradient(180deg, #09090b 0%, #10101a 100%);
+}
+html.dark .landing-features,
+html.dark .landing-pricing {
+  background: linear-gradient(180deg, #0b0b12 0%, #101018 100%);
+}
+html.dark .landing-hero::before { opacity: .18; }
