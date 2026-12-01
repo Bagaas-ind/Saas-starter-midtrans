@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -26,27 +25,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
-  const midtransClientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY ?? "";
-  const snapScriptUrl = isProduction
-    ? "https://app.midtrans.com/snap/snap.js"
-    : "https://app.sandbox.midtrans.com/snap/snap.js";
-
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col font-sans">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
         {children}
         <ThemeToggle />
-        {midtransClientKey ? (
-          <Script
-            src={snapScriptUrl}
-            data-client-key={midtransClientKey}
-            strategy="lazyOnload"
-          />
-        ) : null}
       </body>
     </html>
   );
