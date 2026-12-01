@@ -22,27 +22,33 @@ function freeEntitlements(): UserEntitlements {
   };
 }
 
-export async function getUserEntitlements(): Promise<UserEntitlements> {
+export async function getUserEntitlements(verifiedUserId?: string): Promise<UserEntitlements> {
   const supabase = await createClient();
-  const {
-    data: { claims },
-    error: authError,
-  } = await supabase.auth.getClaims();
+  let userId = verifiedUserId;
 
-  if (authError || !claims?.sub) {
-    if (authError) {
-      console.error("[subscription] Failed to verify the current user session.", {
-        code: authError.code,
-        message: authError.message,
-      });
+  if (!userId) {
+    const {
+      data: { claims },
+      error: authError,
+    } = await supabase.auth.getClaims();
+
+    if (authError || !claims?.sub) {
+      if (authError) {
+        console.error("[subscription] Failed to verify the current user session.", {
+          code: authError.code,
+          message: authError.message,
+        });
+      }
+      redirect("/login");
     }
-    redirect("/login");
+
+    userId = claims.sub;
   }
 
   const { data, error } = await supabase
     .from("profiles")
     .select("plan_tier,subscription_status,current_period_end")
-    .eq("id", claims.sub)
+    .eq("id", userId)
     .maybeSingle();
 
   if (error) {
