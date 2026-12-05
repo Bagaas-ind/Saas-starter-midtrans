@@ -233,6 +233,18 @@ npm run build
 - Refund otomatis, prorata, invoice pajak, usage metering, manajemen tim, dan billing portal lengkap belum tersedia.
 - Pengujian yang dicatat di repository ini adalah satu transaksi Sandbox. Pembayaran Live/Production belum diverifikasi.
 
+## Verifikasi yang sudah berhasil
+
+Berdasarkan hasil GitHub Actions dan pengujian Sandbox yang tercatat di repository:
+
+- [x] Unit test yang tersedia berhasil dijalankan melalui GitHub Actions.
+- [x] Pemeriksaan TypeScript berhasil.
+- [x] Production build berhasil dibuat.
+- [x] Pengujian webhook untuk signature tidak valid, notifikasi valid, dan notifikasi duplikat berhasil.
+- [x] Satu transaksi Midtrans Sandbox Pro Builder senilai Rp149.000 berhasil mencapai status `settlement`, mengaktifkan paket Pro, dan tercatat di riwayat transaksi.
+
+**Catatan:** tanda centang di atas hanya mencakup pengujian yang memang sudah memiliki bukti. Ini bukan bukti bahwa seluruh skenario integrasi, keamanan, atau Production sudah lulus.
+
 ## Checklist sebelum Production
 
 Jangan aktifkan Production keys hanya karena pengujian Sandbox berhasil. Selesaikan pemeriksaan berikut terlebih dahulu:
