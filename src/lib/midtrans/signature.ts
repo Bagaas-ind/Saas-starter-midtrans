@@ -4,8 +4,11 @@ export function verifyMidtransSignature(
   input: { order_id: string; status_code: string; gross_amount: string; signature_key: string },
   serverKey: string,
 ): boolean {
+  const normalizedServerKey = serverKey.trim();
+  if (!normalizedServerKey) return false;
+
   const expected = createHash("sha512")
-    .update(input.order_id + input.status_code + input.gross_amount + serverKey, "utf8")
+    .update(input.order_id + input.status_code + input.gross_amount + normalizedServerKey, "utf8")
     .digest();
 
   const received = Buffer.from(input.signature_key, "hex");
