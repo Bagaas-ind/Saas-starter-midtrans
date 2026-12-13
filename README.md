@@ -176,6 +176,20 @@ npm run dev
 
 Buka http://localhost:3000.
 
+## Troubleshooting webhook HTTP 401
+
+Jika Midtrans mengirim notifikasi tetapi endpoint membalas `401 Invalid signature`, request sudah mencapai route webhook, namun signature yang dihitung aplikasi tidak cocok dengan signature dari Midtrans. Penyebab paling umum adalah Server Key yang terpasang di environment Vercel tidak sama dengan key milik mode akun yang mengirim notifikasi (Sandbox atau Production), atau ada whitespace saat menyalin secret.
+
+Periksa tanpa membagikan secret:
+
+1. Di Midtrans Dashboard, pastikan mode yang dipakai (Sandbox atau Production) sama dengan nilai `MIDTRANS_IS_PRODUCTION` dan kredensial yang dipasang di Vercel.
+2. Salin ulang **Server Key** dari mode yang sama ke environment variable Vercel bernama `MIDTRANS_SERVER_KEY`. Jangan gunakan Client Key untuk variabel ini.
+3. Pastikan perubahan diterapkan ke environment deployment yang menerima webhook (Production/Preview sesuai domain notifikasi), lalu redeploy.
+4. Di Midtrans Dashboard → Settings → Configuration → See History, buka notifikasi yang gagal dan periksa response endpoint serta riwayat retry.
+5. Setelah memperbaiki key, gunakan status transaksi di dashboard / GET Status API untuk rekonsiliasi transaksi lama. Jangan menganggap email notifikasi gagal sebagai bukti akses akun sudah diperbarui.
+
+Webhook memverifikasi signature menggunakan SHA-512 dari `order_id + status_code + gross_amount + Server Key`. Server Key tidak pernah dikirim ke browser atau dicatat ke log. Route mengembalikan 401 hanya ketika signature tidak valid; kegagalan konfigurasi atau database menghasilkan 500 agar notifikasi dapat dicoba ulang.
+
 ## Menguji pembayaran Sandbox
 
 Gunakan kredensial Sandbox dari dashboard Midtrans. Jangan gunakan uang sungguhan untuk pengujian.
