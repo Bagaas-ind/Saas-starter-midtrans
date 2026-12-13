@@ -61,4 +61,16 @@ describe("Midtrans webhook", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ received: true, already_processed: true });
   });
+  it("accepts a previous Signature Secret Key during rotation", async () => {
+    const body = notification();
+    const signature_key = createHash("sha512")
+      .update(body.order_id + body.status_code + body.gross_amount + "previous-signature-secret")
+      .digest("hex");
+    const response = await POST(new Request("http://localhost/api/payment/webhook", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...body, signature_key }),
+    }));
+    expect(response.status).toBe(200);
+  });
+
 });
