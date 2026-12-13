@@ -34,7 +34,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Webhook configuration unavailable" }, { status: 500 });
   }
 
-  if (!verifyMidtransSignature(payload, env.MIDTRANS_SERVER_KEY)) {
+  // Midtrans separated the notification Signature Secret Key from Server Keys in Oct 2026.
+  // Fall back to Server Key for legacy integrations, and optionally accept the previous
+  // signature secret during a safe key rotation.
+  const signatureKeys = [
+    env.MIDTRANS_SIGNATURE_SECRET_KEY || env.MIDTRANS_SERVER_KEY,
+    env.MIDTRANS_PREVIOUS_SIGNATURE_SECRET_KEY,
+  ].filter((key): key is string => Boolean(key?.trim()));
+  if (!signatureKeys.some((key) => verifyMidtransSignature(payload, key))) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
 

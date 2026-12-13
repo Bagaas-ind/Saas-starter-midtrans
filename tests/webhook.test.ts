@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 const rpc = vi.fn();
 vi.mock("@/lib/env", () => ({
   getServerEnv: () => ({
-    MIDTRANS_SERVER_KEY: "test-server-key",
+    MIDTRANS_SERVER_KEY: "legacy-server-key",
+    MIDTRANS_SIGNATURE_SECRET_KEY: "test-signature-secret",
+    MIDTRANS_PREVIOUS_SIGNATURE_SECRET_KEY: "previous-signature-secret",
     NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
     SUPABASE_SERVICE_ROLE_KEY: "service-role",
   }),
@@ -20,7 +22,7 @@ function notification(overrides: Record<string, unknown> = {}) {
   const status_code = "200";
   const gross_amount = "149000.00";
   const signature_key = createHash("sha512")
-    .update(order_id + status_code + gross_amount + "test-server-key")
+    .update(order_id + status_code + gross_amount + "test-signature-secret")
     .digest("hex");
   return {
     order_id, status_code, gross_amount, currency: "IDR", signature_key,
@@ -41,7 +43,7 @@ describe("Midtrans webhook", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("processes a valid SHA-512 notification with 200", async () => {
+  it("processes a valid notification using the separate Signature Secret Key", async () => {
     const response = await POST(new Request("http://localhost/api/payment/webhook", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(notification()),
     }));
@@ -59,4 +61,16 @@ describe("Midtrans webhook", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ received: true, already_processed: true });
   });
+  it("accepts a previous Signature Secret Key during rotation", async () => {
+    const body = notification();
+    const signature_key = createHash("sha512")
+      .update(body.order_id + body.status_code + body.gross_amount + "previous-signature-secret")
+      .digest("hex");
+    const response = await POST(new Request("http://localhost/api/payment/webhook", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...body, signature_key }),
+    }));
+    expect(response.status).toBe(200);
+  });
+
 });
