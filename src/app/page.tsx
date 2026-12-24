@@ -1,263 +1,138 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  CreditCard,
-  Database,
-  Layers,
-  Receipt,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  Zap,
-} from "lucide-react";
-
 import { unstable_cache } from "next/cache";
+import { ArrowRight, Check, CreditCard, Database, Layers, Lock, ShieldCheck, Zap } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CheckoutButton } from "@/components/CheckoutButton";
-
 import type { Plan, PlanTier } from "@/types/database";
 
 const FALLBACK_PLANS: Plan[] = [
-  {
-    id: "free",
-    name: "Starter Free",
-    description: "For solo builders validating ideas and testing core workflows.",
-    price_idr: 0,
-    features: [
-      "Up to 3 active projects",
-      "Community support",
-      "Basic analytics dashboard",
-      "Standard API rate limits",
-    ],
-    is_popular: false,
-    created_at: "",
-  },
-  {
-    id: "pro",
-    name: "Pro Builder",
-    description: "Everything you need to launch and monetize your SaaS fast.",
-    price_idr: 149000,
-    features: [
-      "Unlimited active projects",
-      "Priority email & chat support",
-      "Advanced revenue & usage analytics",
-      "Custom webhook integrations",
-      "Higher API rate limits",
-    ],
-    is_popular: true,
-    created_at: "",
-  },
-  {
-    id: "enterprise",
-    name: "Scale Team",
-    description: "Dedicated infrastructure and controls for growing teams.",
-    price_idr: 499000,
-    features: [
-      "Everything in Pro Builder",
-      "Unlimited team members",
-      "99.9% uptime SLA guarantee",
-      "Dedicated account engineer",
-      "Custom security & audit logs",
-    ],
-    is_popular: false,
-    created_at: "",
-  },
+  { id: "free", name: "Starter Free", description: "For solo builders validating an idea.", price_idr: 0, features: ["Up to 3 active projects", "Community support", "Basic analytics dashboard", "Standard API rate limits"], is_popular: false, created_at: "" },
+  { id: "pro", name: "Pro Builder", description: "For products ready to grow and monetize.", price_idr: 149000, features: ["Unlimited active projects", "Priority email support", "Advanced usage analytics", "Custom webhook integrations", "Higher API rate limits"], is_popular: true, created_at: "" },
+  { id: "enterprise", name: "Scale Team", description: "For teams that need more control.", price_idr: 499000, features: ["Everything in Pro Builder", "Team member access", "Advanced security controls", "Audit log support", "Priority assistance"], is_popular: false, created_at: "" },
 ];
 
-function formatRupiah(amount: number): string {
-  if (amount === 0) return "Rp 0";
+const getPlans = unstable_cache(async () => {
+  try {
+    const { data, error } = await createAdminClient().from("plans").select("*").order("price_idr");
+    if (!error && data?.length) return data as Plan[];
+  } catch {
+    // The public page remains available when the catalog service is unavailable.
+  }
+  return FALLBACK_PLANS;
+}, ["landing-plans-v2"], { revalidate: 300, tags: ["landing-plans"] });
 
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+function money(value: number) {
+  return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
 }
 
-const getCachedLandingPlans = unstable_cache(
-  async () => {
-    try {
-      const supabase = createAdminClient();
-      const { data, error } = await supabase
-        .from("plans")
-        .select("*")
-        .order("price_idr", { ascending: true });
-
-      if (!error && data?.length) {
-        return data as Plan[];
-      }
-    } catch {
-      // Fall back to the public catalog if the database is unavailable.
-    }
-
-    return FALLBACK_PLANS;
-  },
-  ["landing-plans-v1"],
-  { revalidate: 300, tags: ["landing-plans"] }
-);
-
-async function getLandingData() {
-  // The public marketing page must not wait for a Supabase auth round-trip.
-  // Dashboard and login routes validate sessions in middleware instead.
-  const plans = await getCachedLandingPlans();
-
-  return {
-    isAuthenticated: false,
-    currentPlan: null as PlanTier | null,
-    plans,
-  };
-}
+const features = [
+  { icon: Lock, title: "Authentication", text: "Supabase SSR sessions and protected application routes." },
+  { icon: Database, title: "Secure data", text: "PostgreSQL with Row Level Security and user-scoped records." },
+  { icon: CreditCard, title: "Payments", text: "Midtrans Snap checkout and server-side payment notifications." },
+  { icon: Zap, title: "Type-safe APIs", text: "TypeScript and Zod validation for predictable request handling." },
+];
 
 export default async function LandingPage() {
-  const { isAuthenticated, currentPlan, plans } = await getLandingData();
-
+  const plans = await getPlans();
   return (
-    <div className="landing-shell min-h-screen overflow-hidden text-slate-900">
-      <header className="landing-nav sticky top-0 z-40">
-        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25"><Layers className="h-5 w-5" /></span>
-            <span className="text-lg font-extrabold tracking-tight">saas-starter<span className="text-indigo-600">.</span></span>
+    <div className="landing-shell min-h-screen">
+      <header className="landing-nav z-40">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+          <Link href="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white"><Layers className="h-5 w-5" /></span>
+            saas-starter<span className="-ml-2 text-indigo-600">.</span>
           </Link>
-          <nav className="hidden items-center gap-9 text-sm font-semibold text-slate-500 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
             <a href="#features" className="hover:text-indigo-600">Features</a>
-            <a href="#architecture" className="hover:text-indigo-600">Architecture</a>
+            <a href="#workflow" className="hover:text-indigo-600">Workflow</a>
             <a href="#pricing" className="hover:text-indigo-600">Pricing</a>
           </nav>
-          <div className="flex items-center gap-2 sm:gap-4">
-            {isAuthenticated ? <Link href="/dashboard" className="rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">Dashboard <ArrowRight className="ml-1 inline h-4 w-4" /></Link> : <>
-              <Link href="/login" className="hidden px-3 py-2 text-sm font-semibold text-slate-600 hover:text-indigo-600 sm:inline-flex">Log in</Link>
-              <Link href="/login?mode=signup" className="rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:bg-indigo-700">Get Started <ArrowRight className="ml-1 inline h-4 w-4" /></Link>
-            </>}
+          <div className="flex items-center gap-3">
+            <Link href="/login" className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:text-indigo-600 sm:inline-flex">Sign in</Link>
+            <Link href="/login?mode=signup" className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Get started <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </header>
 
       <main>
-        <section className="landing-stage relative">
-          <div className="landing-orb landing-orb-one" /><div className="landing-orb landing-orb-two" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-32 lg:pt-28">
-            <div className="relative z-10">
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-4 py-2 text-xs font-bold tracking-wide text-indigo-700 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]" />
-                FULL-STACK SAAS STARTER <span className="text-indigo-300">/</span> NEXT.JS 15
+        <section className="landing-stage">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.05fr_.95fr]">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" /> OPEN-SOURCE SAAS FOUNDATION
               </div>
-              <h1 className="max-w-2xl text-5xl font-black leading-[1.02] tracking-[-.065em] text-slate-950 sm:text-6xl xl:text-[76px]">
-                Your SaaS.<br />Ready to <span className="landing-gradient-text">launch.</span>
-              </h1>
-              <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-                Skip the repetitive setup. Start with authentication, secure data, subscription logic, and Midtrans payments already connected.
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link href={isAuthenticated ? "/dashboard" : "/login?mode=signup"} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-indigo-600 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-indigo-600/25 transition hover:-translate-y-1 hover:bg-indigo-700">
-                  {isAuthenticated ? "Open Dashboard" : "Launch Demo App"} <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a href="#architecture" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 transition hover:border-indigo-200 hover:text-indigo-700">
-                  Explore the stack <ArrowRight className="h-4 w-4" />
-                </a>
+              <h1 className="mt-7 max-w-2xl text-5xl font-bold leading-[1.06] tracking-[-.055em] text-slate-950 sm:text-6xl">Build your SaaS on a <span className="landing-gradient-text">solid foundation.</span></h1>
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">Start with authentication, secure data, subscriptions, and Indonesian payment integration already connected. Spend less time wiring infrastructure and more time building your product.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/login?mode=signup" className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-indigo-700">Start building <ArrowRight className="h-4 w-4" /></Link>
+                <a href="#features" className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:border-slate-300">Explore features</a>
               </div>
-              <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-500">
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-slate-500">
                 <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Webhook verification</span>
-                <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-emerald-600" /> PostgreSQL RLS</span>
-                <span className="inline-flex items-center gap-2"><Terminal className="h-4 w-4 text-emerald-600" /> TypeScript</span>
+                <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-emerald-600" /> Database RLS</span>
+                <span className="inline-flex items-center gap-2"><Layers className="h-4 w-4 text-emerald-600" /> Next.js App Router</span>
               </div>
             </div>
-
-            <div className="landing-preview-wrap relative mx-auto w-full max-w-[590px]">
-              <div className="landing-preview relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,.09)]">
-                <div className="flex h-12 items-center justify-between border-b border-slate-200 px-4 sm:px-5">
-                  <div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white"><Layers className="h-3.5 w-3.5"/></span><span className="text-xs font-bold tracking-tight text-slate-800">saas-starter</span></div>
-                  <div className="flex items-center gap-3"><span className="hidden text-[10px] text-slate-500 sm:inline">builder@example.com</span><span className="rounded-md border border-slate-200 px-2 py-1 text-[9px] font-semibold text-slate-600">Sign out</span></div>
-                </div>
-                <div className="p-4 sm:p-5">
-                  <div className="mb-4"><p className="text-[9px] font-medium uppercase tracking-wide text-slate-400">Account overview</p><h3 className="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">Welcome back, Builder</h3><p className="mt-1 text-[10px] text-slate-500 sm:text-[11px]">Manage your active subscription plan and billing history.</p></div>
-                  <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr]">
-                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-                      <div className="flex items-center justify-between gap-1"><p className="text-[8px] font-bold uppercase tracking-wide text-slate-500">Current subscription</p><span className="rounded-full bg-slate-200 px-2 py-0.5 text-[8px] font-bold uppercase text-slate-600">Free</span></div>
-                      <p className="mt-3 text-sm font-bold capitalize text-slate-900">Starter Free</p><p className="mt-1 text-[9px] leading-4 text-slate-500">Your current plan. Upgrade anytime for more features.</p>
-                      <div className="mt-3 border-t border-slate-200 pt-2 text-[8px] text-slate-400">Account subscription</div>
-                    </div>
-                    <div className="rounded-xl border border-slate-200 p-3">
-                      <p className="text-[9px] font-bold text-slate-700">Pro Builder</p><p className="mt-2 text-base font-bold text-slate-900">Rp 149.000</p><p className="mt-1 text-[9px] text-slate-500">One-time plan purchase</p><div className="mt-3 rounded-md bg-indigo-600 px-2 py-1.5 text-center text-[9px] font-semibold text-white">Choose plan</div>
-                    </div>
-                    <div className="rounded-xl border border-slate-200 p-3">
-                      <p className="text-[9px] font-bold text-slate-700">Scale Team</p><p className="mt-2 text-base font-bold text-slate-900">Rp 499.000</p><p className="mt-1 text-[9px] text-slate-500">One-time plan purchase</p><div className="mt-3 rounded-md border border-slate-200 px-2 py-1.5 text-center text-[9px] font-semibold text-slate-600">Choose plan</div>
-                    </div>
-                  </div>
-                  <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
-                    <div className="flex items-center justify-between border-b border-slate-200 px-3 py-3"><div className="flex items-center gap-2"><Receipt className="h-3.5 w-3.5 text-slate-500"/><p className="text-[10px] font-bold text-slate-800">Transaction history</p></div><span className="text-[8px] text-slate-400">0 records</span></div>
-                    <div className="flex items-center gap-3 px-3 py-4"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><CreditCard className="h-4 w-4"/></span><div><p className="text-[9px] font-semibold text-slate-700">No transactions yet</p><p className="mt-0.5 text-[8px] text-slate-400">Payments made through Midtrans appear here.</p></div></div>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-3 text-center text-[9px] font-medium tracking-wide text-slate-400">DASHBOARD PREVIEW · REFLECTS IMPLEMENTED ACCOUNT & BILLING UI</p>
-            </div>
-          </div>
-          <div className="border-y border-indigo-100/70 bg-white/75">
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 py-5 text-xs font-bold tracking-wide text-slate-400 sm:px-8">
-              <span className="text-slate-500">POWERED BY</span><span className="text-slate-700">NEXT.JS 15</span><span>SUPABASE</span><span>POSTGRESQL</span><span>MIDTRANS</span><span>TYPESCRIPT</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="features" className="landing-feature-section scroll-mt-20 py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div className="max-w-2xl"><p className="text-xs font-black uppercase tracking-[.22em] text-indigo-600">The foundation</p><h2 className="mt-4 text-4xl font-black tracking-[-.05em] text-slate-950 sm:text-5xl">The boring parts?<br/><span className="text-indigo-600">Already handled.</span></h2></div>
-              <p className="max-w-md text-sm leading-7 text-slate-500">A practical foundation for launching a subscription product, with the essential building blocks connected instead of scattered across disconnected examples.</p>
-            </div>
-            <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                {icon:Lock,n:"01",title:"Authentication",desc:"Supabase SSR sessions, protected dashboard routes, and reliable sign-in flows.",tag:"SUPABASE AUTH",tone:"violet"},
-                {icon:Database,n:"02",title:"Database security",desc:"PostgreSQL profiles, provisioning, and Row Level Security policies.",tag:"POSTGRESQL + RLS",tone:"cyan"},
-                {icon:CreditCard,n:"03",title:"Payment integration",desc:"Midtrans Snap checkout with QRIS, Virtual Accounts, and e-wallet options.",tag:"MIDTRANS SNAP",tone:"orange"},
-                {icon:Zap,n:"04",title:"Runtime validation",desc:"Zod schemas for API inputs and environment configuration.",tag:"TYPESCRIPT + ZOD",tone:"lime"},
-              ].map(({icon:Icon,n,title,desc,tag,tone})=><article key={title} className={`landing-capability capability-${tone} group relative overflow-hidden rounded-[24px] border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:shadow-2xl`}><div className="flex items-start justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white"><Icon className="h-5 w-5"/></span><span className="font-mono text-xs font-bold text-slate-300">{n}</span></div><h3 className="mt-9 text-xl font-extrabold tracking-tight text-slate-900">{title}</h3><p className="mt-3 min-h-[84px] text-sm leading-7 text-slate-500">{desc}</p><div className="mt-6 inline-flex rounded-full bg-slate-100 px-3 py-1.5 text-[9px] font-black tracking-[.12em] text-slate-500">{tag}</div><div className="capability-glow pointer-events-none absolute -bottom-12 -right-10 h-32 w-32 rounded-full blur-3xl"/></article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="architecture" className="landing-flow-section scroll-mt-20 overflow-hidden py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="mx-auto max-w-3xl text-center"><p className="text-xs font-black uppercase tracking-[.22em] text-indigo-300">Under the hood</p><h2 className="mt-4 text-4xl font-black tracking-[-.05em] text-white sm:text-5xl">From checkout to access.<br/><span className="text-indigo-300">One connected flow.</span></h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400">See how a payment becomes an entitlement inside your application.</p></div>
-            <div className="mx-auto mt-14 max-w-5xl rounded-[28px] border border-white/10 bg-white/[.045] p-5 shadow-2xl backdrop-blur sm:p-9">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5"><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300"><CreditCard className="h-4 w-4"/></span><div><p className="text-sm font-extrabold text-white">Payment lifecycle</p><p className="text-[10px] text-slate-500">CHECKOUT → WEBHOOK → ENTITLEMENT</p></div></div><code className="rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-[10px] text-indigo-200">POST /api/payment/webhook</code></div>
-              <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-indigo-600">Included foundation</p>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">The essential pieces, connected.</h2>
+              <div className="mt-7 space-y-5">
                 {[
-                  ["01","Checkout","User selects a plan and starts checkout.","USER"],
-                  ["02","Create transaction","API validates session and creates a pending transaction.","YOUR API"],
-                  ["03","Process payment","Midtrans Snap handles the selected payment method.","MIDTRANS"],
-                  ["04","Verify webhook","Signature is checked before transaction processing.","SERVER"],
-                  ["05","Fulfill subscription","Transaction and subscription records are updated.","DATABASE"],
-                  ["06","Grant access","Dashboard reflects the user's current entitlement.","APP"],
-                ].map(([n,title,desc,tag])=><div key={n} className="rounded-2xl border border-white/10 bg-slate-900/80 p-4"><div className="flex items-center justify-between"><span className="font-mono text-xs font-black text-indigo-300">{n}</span><span className="rounded-full bg-white/5 px-2 py-1 text-[8px] font-bold tracking-wider text-slate-500">{tag}</span></div><h3 className="mt-5 text-sm font-extrabold text-white">{title}</h3><p className="mt-2 text-xs leading-6 text-slate-400">{desc}</p></div>)}
+                  ["01", "User authentication", "Sign up, sign in, and protected routes."],
+                  ["02", "Subscription lifecycle", "Plans, entitlements, and billing history."],
+                  ["03", "Payment processing", "Midtrans Snap with verified server callbacks."],
+                  ["04", "Data access controls", "PostgreSQL policies and server-side validation."],
+                ].map(([n, title, text]) => <div key={n} className="flex gap-4 border-b border-slate-100 pb-5 last:border-0 last:pb-0"><span className="pt-0.5 font-mono text-xs font-bold text-indigo-600">{n}</span><div><h3 className="text-sm font-semibold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{text}</p></div></div>)}
               </div>
-              <p className="mt-6 border-t border-white/10 pt-5 text-[11px] leading-6 text-slate-500">Hardening note: atomic fulfillment and complete concurrent webhook protection remain in progress. Review the production checklist before deployment.</p>
+              <div className="mt-7 flex flex-wrap gap-2 border-t border-slate-100 pt-5">{["Next.js 15", "Supabase", "PostgreSQL", "Midtrans", "TypeScript"].map(x => <span key={x} className="rounded-md bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-600">{x}</span>)}</div>
             </div>
           </div>
         </section>
 
-        <section id="pricing" className="landing-pricing-section scroll-mt-20 py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="text-center"><p className="text-xs font-black uppercase tracking-[.22em] text-indigo-600">Straightforward pricing</p><h2 className="mt-4 text-4xl font-black tracking-[-.05em] text-slate-950 sm:text-5xl">Pick your starting point.</h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-500">Explore the subscription experience and test the integrated Midtrans checkout flow.</p></div>
-            <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-              {plans.map((plan) => {const isPopular=plan.is_popular;return <article key={plan.id} className={`landing-plan relative flex flex-col rounded-[28px] p-7 sm:p-8 ${isPopular?"landing-plan-featured":"border border-slate-200 bg-white"}`}>
-                {isPopular&&<span className="absolute -top-3 left-8 rounded-full bg-amber-300 px-4 py-1.5 text-[10px] font-black uppercase tracking-wider text-slate-950">Most popular</span>}
-                <div><p className="text-xs font-black uppercase tracking-[.15em] text-indigo-600">{plan.name}</p><p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">{plan.description}</p></div>
-                <div className="mt-7"><span className="text-4xl font-black tracking-[-.05em] text-slate-950">{formatRupiah(plan.price_idr)}</span><span className="ml-2 text-xs font-medium text-slate-400">/ one-time</span></div>
-                <div className="my-7 h-px bg-slate-200/80"/>
-                <ul className="flex-1 space-y-4">{plan.features.map(feature=><li key={feature} className="flex items-start gap-3 text-sm text-slate-600"><span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${isPopular?"bg-indigo-500/15 text-indigo-600":"bg-emerald-50 text-emerald-600"}`}><Check className="h-3 w-3"/></span>{feature}</li>)}</ul>
-                <div className="mt-9"><CheckoutButton planId={plan.id} planName={plan.name} priceIdr={plan.price_idr} currentPlan={currentPlan} isAuthenticated={isAuthenticated} variant={isPopular?"primary":"outline"}/></div>
-              </article>})}
+        <section id="features" className="landing-feature-section scroll-mt-20 py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-600">Core capabilities</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">A practical stack, not another demo.</h2><p className="mt-4 text-sm leading-7 text-slate-500">A clear starting point for the infrastructure most subscription products need.</p></div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {features.map(({ icon: Icon, title, text }) => <article key={title} className="landing-capability rounded-2xl border border-slate-200 bg-white p-6"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Icon className="h-5 w-5" /></span><h3 className="mt-5 text-base font-semibold text-slate-900">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{text}</p></article>)}
             </div>
-            <p className="mt-8 text-center text-xs leading-6 text-slate-400">Payments are processed through the configured Midtrans environment. Available payment methods depend on your account configuration.</p>
           </div>
         </section>
-        <section className="px-5 pb-20 sm:px-8"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-[28px] bg-indigo-600 px-7 py-10 text-center text-white sm:flex-row sm:px-12 sm:text-left"><div><p className="text-xs font-black uppercase tracking-[.2em] text-indigo-200">Start building</p><h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">Your next product starts here.</h2></div><Link href={isAuthenticated?"/dashboard":"/login?mode=signup"} className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-indigo-700 shadow-lg transition hover:-translate-y-1">Get started <ArrowRight className="h-4 w-4"/></Link></div></section>
+
+        <section id="workflow" className="landing-flow-section scroll-mt-20 py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-300">Payment workflow</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">From checkout to access.</h2><p className="mt-4 text-sm leading-7 text-slate-300">Payment status is confirmed on the server before subscription access is updated.</p></div>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["01", "Choose a plan", "The customer selects a subscription."],
+                ["02", "Create checkout", "The server validates the user and amount."],
+                ["03", "Pay with Midtrans", "Snap handles the selected payment method."],
+                ["04", "Verify and fulfill", "A verified notification updates access."],
+              ].map(([n, title, text]) => <div key={n} className="rounded-xl border border-white/10 bg-white/[.04] p-5"><span className="font-mono text-xs font-bold text-indigo-300">{n}</span><h3 className="mt-4 text-sm font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{text}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="landing-pricing-section scroll-mt-20 py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="mx-auto max-w-xl text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-600">Plans</p><h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Choose how you build.</h2><p className="mt-4 text-sm leading-7 text-slate-500">Start free, then upgrade when your product needs more.</p></div>
+            <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
+              {plans.map(plan => <article key={plan.id} className={`landing-plan relative flex flex-col rounded-2xl border p-6 sm:p-7 ${plan.is_popular ? "landing-plan-featured" : "border-slate-200 bg-white"}`}>
+                {plan.is_popular && <span className="mb-4 inline-flex w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">Most popular</span>}
+                <h3 className="text-base font-bold text-slate-900">{plan.name}</h3>
+                <p className="mt-2 min-h-12 text-sm leading-6 text-slate-500">{plan.description}</p>
+                <p className="mt-6 text-3xl font-bold tracking-tight text-slate-950">{money(plan.price_idr)}<span className="ml-1 text-xs font-medium text-slate-500">/ plan</span></p>
+                <div className="my-6 h-px bg-slate-200" />
+                <ul className="flex-1 space-y-3">{plan.features.map(item => <li key={item} className="flex gap-2.5 text-sm text-slate-600"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{item}</li>)}</ul>
+                <div className="mt-8"><CheckoutButton planId={plan.id as PlanTier} planName={plan.name} priceIdr={plan.price_idr} currentPlan={null} isAuthenticated={false} variant={plan.is_popular ? "primary" : "outline"} /></div>
+              </article>)}
+            </div>
+            <p className="mt-6 text-center text-xs text-slate-500">Payments are processed securely by Midtrans. Subscription access is updated after server-side confirmation.</p>
+          </div>
+        </section>
       </main>
-      <footer className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-xs text-slate-400 sm:flex-row sm:px-8"><Link href="/" className="font-extrabold tracking-tight text-slate-900">saas-starter<span className="text-indigo-600">.</span></Link><p>© {new Date().getFullYear()} saas-starter. All rights reserved.</p><a href="https://github.com/Bagaas-ind/Saas-starter-midtrans" target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-indigo-600">GitHub Repository</a></div></footer>
+      <footer className="border-t border-slate-200 bg-white py-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8"><p>© {new Date().getFullYear()} saas-starter. Open-source SaaS foundation.</p><Link href="/login" className="font-semibold text-slate-600 hover:text-indigo-600">Sign in to your account</Link></div>
+      </footer>
     </div>
   );
 }
