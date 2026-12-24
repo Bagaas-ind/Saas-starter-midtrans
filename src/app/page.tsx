@@ -77,36 +77,22 @@ function formatRupiah(amount: number): string {
 
 async function getLandingData() {
   let isAuthenticated = false;
-  const currentPlan: PlanTier | null = null;
-  let plans: Plan[] = FALLBACK_PLANS;
 
   try {
     const supabase = await createClient();
-
-    // Verify the session from its JWT claims and load public pricing concurrently.
-    const [{ data: claimsData }, { data: dbPlans }] = await Promise.all([
-      supabase.auth.getClaims(),
-      supabase
-        .from("plans")
-        .select("*")
-        .order("price_idr", { ascending: true }),
-    ]);
-
-    // The public landing page only needs the verified session state.
-    // Do not issue a second, sequential profile query just to render marketing CTAs.
+    const { data: claimsData } = await supabase.auth.getClaims();
     isAuthenticated = Boolean(claimsData?.claims?.sub);
-
-    if (dbPlans?.length) {
-      plans = dbPlans as Plan[];
-    }
   } catch {
-    // Use fallback data when Supabase is unavailable.
+    // Keep the public landing page usable when Supabase is unavailable.
   }
 
+  // Pricing is intentionally served from the static public catalog here.
+  // Checkout always re-validates the selected plan and amount against the
+  // database in /api/payment/create, so the browser cannot set a price.
   return {
     isAuthenticated,
-    currentPlan,
-    plans,
+    currentPlan: null as PlanTier | null,
+    plans: FALLBACK_PLANS,
   };
 }
 
