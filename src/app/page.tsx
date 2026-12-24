@@ -77,7 +77,7 @@ function formatRupiah(amount: number): string {
 
 async function getLandingData() {
   let isAuthenticated = false;
-  let currentPlan: PlanTier | null = null;
+  const currentPlan: PlanTier | null = null;
   let plans: Plan[] = FALLBACK_PLANS;
 
   try {
@@ -92,20 +92,9 @@ async function getLandingData() {
         .order("price_idr", { ascending: true }),
     ]);
 
-    const userId = claimsData?.claims?.sub;
-    if (userId) {
-      isAuthenticated = true;
-
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("plan_tier")
-        .eq("id", userId)
-        .maybeSingle();
-
-      if (profile?.plan_tier) {
-        currentPlan = profile.plan_tier as PlanTier;
-      }
-    }
+    // The public landing page only needs the verified session state.
+    // Do not issue a second, sequential profile query just to render marketing CTAs.
+    isAuthenticated = Boolean(claimsData?.claims?.sub);
 
     if (dbPlans?.length) {
       plans = dbPlans as Plan[];

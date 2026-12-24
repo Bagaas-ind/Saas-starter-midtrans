@@ -609,3 +609,55 @@ html.dark .landing-nav {
     transform: none !important;
   }
 }
+
+
+/* Performance-first visual cleanup: remove decorative paint/compositing from the
+   marketing page while keeping the existing layout and responsive structure. */
+.landing-stage {
+  background: #f7f8fa !important;
+}
+.landing-orb {
+  display: none !important;
+}
+.landing-gradient-text {
+  background: none !important;
+  color: #4f46e5 !important;
+  -webkit-text-fill-color: #4f46e5 !important;
+}
+.landing-preview {
+  transform: none !important;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 7%) !important;
+}
+.landing-nav {
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.landing-feature-section,
+.landing-flow-section,
+.landing-pricing-section {
+  background-image: none !important;
+}
+.landing-capability,
+.landing-plan {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+.landing-capability:hover,
+.landing-plan:hover {
+  box-shadow: 0 8px 24px rgb(15 23 42 / 7%);
+}
+html.dark .landing-stage {
+  background: #09090b !important;
+}
+html.dark .landing-gradient-text {
+  color: #c4c0ff !important;
+  -webkit-text-fill-color: #c4c0ff !important;
+}
+html.dark .landing-nav {
+  background: #0a0a0a !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-preview {
+    transform: none !important;
+  }
+}

@@ -47,7 +47,14 @@ function loadMidtransSnap(): Promise<void> {
     script.async = true;
     script.dataset.clientKey = clientKey;
 
+    const timeoutId = window.setTimeout(() => {
+      snapScriptPromise = null;
+      script.remove();
+      reject(new Error("Midtrans checkout took too long to load. Please try again."));
+    }, 15000);
+
     script.onload = () => {
+      window.clearTimeout(timeoutId);
       if (window.snap) {
         resolve();
       } else {
@@ -58,6 +65,7 @@ function loadMidtransSnap(): Promise<void> {
     };
 
     script.onerror = () => {
+      window.clearTimeout(timeoutId);
       snapScriptPromise = null;
       script.remove();
       reject(new Error("Unable to load Midtrans. Check your connection and try again."));
@@ -67,6 +75,11 @@ function loadMidtransSnap(): Promise<void> {
   });
 
   return snapScriptPromise;
+}
+
+function warmMidtransSnap() {
+  // Warm the third-party SDK on deliberate intent (hover/focus), not on page load.
+  void loadMidtransSnap().catch(() => undefined);
 }
 
 interface CheckoutButtonProps {
@@ -139,20 +152,14 @@ export function CheckoutButton({
         window.snap.pay(data.token, {
           onSuccess: () => {
             router.push(`/dashboard?payment=success&order_id=${data.order_id}`);
-            router.refresh();
           },
           onPending: () => {
             router.push(`/dashboard?payment=pending&order_id=${data.order_id}`);
-            router.refresh();
           },
           onError: () => {
             setErrorMessage("Payment failed or was declined. Please try again.");
-            router.refresh();
           },
-          onClose: () => {
-            router.refresh();
-          },
-        });
+         });
       } else if (data.redirect_url) {
         window.location.href = data.redirect_url;
       } else {
@@ -200,6 +207,8 @@ export function CheckoutButton({
       <button
         type="button"
         onClick={handleCheckout}
+        onPointerEnter={warmMidtransSnap}
+        onFocus={warmMidtransSnap}
         disabled={loading || isCurrentPlan}
         className={`${baseStyles} ${variantStyles} ${className}`}
       >
