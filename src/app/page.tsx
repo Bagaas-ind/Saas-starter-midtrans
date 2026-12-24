@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 import { unstable_cache } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CheckoutButton } from "@/components/CheckoutButton";
 
@@ -100,20 +99,12 @@ const getCachedLandingPlans = unstable_cache(
 );
 
 async function getLandingData() {
-  let isAuthenticated = false;
-
-  try {
-    const supabase = await createClient();
-    const { data: claimsData } = await supabase.auth.getClaims();
-    isAuthenticated = Boolean(claimsData?.claims?.sub);
-  } catch {
-    // Keep the public landing page usable when Supabase is unavailable.
-  }
-
+  // The public marketing page must not wait for a Supabase auth round-trip.
+  // Dashboard and login routes validate sessions in middleware instead.
   const plans = await getCachedLandingPlans();
 
   return {
-    isAuthenticated,
+    isAuthenticated: false,
     currentPlan: null as PlanTier | null,
     plans,
   };
