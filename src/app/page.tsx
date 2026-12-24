@@ -13,7 +13,9 @@ import {
   Zap,
 } from "lucide-react";
 
+import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { CheckoutButton } from "@/components/CheckoutButton";
 
 import type { Plan, PlanTier } from "@/types/database";
@@ -75,6 +77,28 @@ function formatRupiah(amount: number): string {
   }).format(amount);
 }
 
+const getCachedLandingPlans = unstable_cache(
+  async () => {
+    try {
+      const supabase = createAdminClient();
+      const { data, error } = await supabase
+        .from("plans")
+        .select("*")
+        .order("price_idr", { ascending: true });
+
+      if (!error && data?.length) {
+        return data as Plan[];
+      }
+    } catch {
+      // Fall back to the public catalog if the database is unavailable.
+    }
+
+    return FALLBACK_PLANS;
+  },
+  ["landing-plans-v1"],
+  { revalidate: 300, tags: ["landing-plans"] }
+);
+
 async function getLandingData() {
   let isAuthenticated = false;
 
@@ -86,13 +110,12 @@ async function getLandingData() {
     // Keep the public landing page usable when Supabase is unavailable.
   }
 
-  // Pricing is intentionally served from the static public catalog here.
-  // Checkout always re-validates the selected plan and amount against the
-  // database in /api/payment/create, so the browser cannot set a price.
+  const plans = await getCachedLandingPlans();
+
   return {
     isAuthenticated,
     currentPlan: null as PlanTier | null,
-    plans: FALLBACK_PLANS,
+    plans,
   };
 }
 
