@@ -93,7 +93,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-9">
       <div className="flex flex-col items-center text-center">
         <Link
           href="/"
@@ -257,26 +257,54 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="mb-6 w-full max-w-md">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Home</span>
-        </Link>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-            Loading authentication...
+    <main className="min-h-screen bg-[#f6f7fb] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_100px_rgba(15,23,42,0.08)] lg:grid-cols-[1fr_0.92fr]">
+        <section className="flex flex-col px-5 py-7 sm:px-10 lg:px-14 lg:py-10">
+          <Link href="/" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-indigo-600">
+            <ArrowLeft className="h-4 w-4" /> Back to home
+          </Link>
+          <div className="flex flex-1 flex-col items-center justify-center py-10">
+            <Suspense
+              fallback={
+                <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+                  Loading authentication...
+                </div>
+              }
+            >
+              <LoginForm />
+            </Suspense>
           </div>
-        }
-      >
-        <LoginForm />
-      </Suspense>
-    </div>
+          <p className="text-center text-xs text-slate-400">Secure access powered by Supabase Auth</p>
+        </section>
+
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#111114] p-10 text-white lg:flex xl:p-14">
+          <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/[0.07]" />
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/[0.07]" />
+          <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
+          <div className="relative z-10 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 text-white"><Layers className="h-5 w-5" /></span>
+            <span className="text-lg font-extrabold tracking-tight">saas-starter<span className="text-indigo-400">.</span></span>
+          </div>
+          <div className="relative z-10 my-12">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-indigo-300">Build on a solid foundation</p>
+            <h2 className="mt-5 max-w-lg text-4xl font-black leading-[1.08] tracking-[-0.05em] xl:text-5xl">Your next product starts with the right foundation.</h2>
+            <p className="mt-6 max-w-md text-sm leading-7 text-zinc-400">Authentication, protected data, subscriptions, and Midtrans checkout come together in one practical starter.</p>
+            <div className="mt-10 space-y-4">
+              {[
+                ["01", "Secure authentication", "Supabase SSR sessions and protected routes."],
+                ["02", "Subscription management", "Plan access and billing history in one place."],
+                ["03", "Local payment experience", "Midtrans Snap with Indonesian payment methods."],
+              ].map(([number, title, description]) => (
+                <div key={number} className="flex gap-4 border-t border-white/10 pt-4">
+                  <span className="font-mono text-xs font-bold text-indigo-300">{number}</span>
+                  <div><p className="text-sm font-bold text-white">{title}</p><p className="mt-1 text-xs leading-5 text-zinc-500">{description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="relative z-10 text-xs text-zinc-600">A clean starting point for your next SaaS.</p>
+        </aside>
+      </div>
+    </main>
   );
 }
