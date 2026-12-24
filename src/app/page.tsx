@@ -13,7 +13,9 @@ import {
   Zap,
 } from "lucide-react";
 
+import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { CheckoutButton } from "@/components/CheckoutButton";
 
 import type { Plan, PlanTier } from "@/types/database";
@@ -75,37 +77,44 @@ function formatRupiah(amount: number): string {
   }).format(amount);
 }
 
+const getCachedLandingPlans = unstable_cache(
+  async () => {
+    try {
+      const supabase = createAdminClient();
+      const { data, error } = await supabase
+        .from("plans")
+        .select("*")
+        .order("price_idr", { ascending: true });
+
+      if (!error && data?.length) {
+        return data as Plan[];
+      }
+    } catch {
+      // Fall back to the public catalog if the database is unavailable.
+    }
+
+    return FALLBACK_PLANS;
+  },
+  ["landing-plans-v1"],
+  { revalidate: 300, tags: ["landing-plans"] }
+);
+
 async function getLandingData() {
   let isAuthenticated = false;
-  const currentPlan: PlanTier | null = null;
-  let plans: Plan[] = FALLBACK_PLANS;
 
   try {
     const supabase = await createClient();
-
-    // Verify the session from its JWT claims and load public pricing concurrently.
-    const [{ data: claimsData }, { data: dbPlans }] = await Promise.all([
-      supabase.auth.getClaims(),
-      supabase
-        .from("plans")
-        .select("*")
-        .order("price_idr", { ascending: true }),
-    ]);
-
-    // The public landing page only needs the verified session state.
-    // Do not issue a second, sequential profile query just to render marketing CTAs.
+    const { data: claimsData } = await supabase.auth.getClaims();
     isAuthenticated = Boolean(claimsData?.claims?.sub);
-
-    if (dbPlans?.length) {
-      plans = dbPlans as Plan[];
-    }
   } catch {
-    // Use fallback data when Supabase is unavailable.
+    // Keep the public landing page usable when Supabase is unavailable.
   }
+
+  const plans = await getCachedLandingPlans();
 
   return {
     isAuthenticated,
-    currentPlan,
+    currentPlan: null as PlanTier | null,
     plans,
   };
 }
